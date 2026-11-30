@@ -1,78 +1,73 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#3e60b4" />
-    <title>Buro — Your models. Your workspace.</title>
-    <meta
-      name="description"
-      content="A local workspace for coding agents. Choose your models, keep attempts isolated, inspect real checks and apply the changes when ready."
-    />
-    <link rel="canonical" href="https://burohq.dev/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://burohq.dev/" />
-    <meta property="og:title" content="Buro — Your models. Your workspace." />
-    <meta
-      property="og:description"
-      content="Coding agents, inspectable work. A local workspace across model providers."
-    />
-    <meta property="og:image" content="https://burohq.dev/assets/social.png" />
-    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="header wrap">
-      <a href="#" aria-label="Buro home" class="brand"
-        ><img src="assets/logo.svg" alt="Buro" width="116" height="49"
-      /></a>
-      <nav aria-label="Main navigation">
-        <a href="#workflow">How it works</a><a href="#cases">Real cases</a
-        ><a href="#compare">Compare</a>
-      </nav>
-      <a class="nav-source" href="https://github.com/buro-hq/buro"
-        >GitHub
-        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24">
-          <path
-            d="M7 17 17 7M7 7h10v10"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-          /></svg
-      ></a>
-    </header>
-    <main id="main">
-      <section class="hero wrap" aria-labelledby="hero-title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3e60b4">
+<title>Buro — A local workspace for coding agents</title>
+<meta name="description" content="Buro is a local workspace for coding agents. Connect a model, run tasks in separate Git worktrees, inspect checks and apply changes.">
+<link rel="canonical" href="https://burohq.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://burohq.dev/">
+<meta property="og:title" content="Buro — A local workspace for coding agents">
+<meta property="og:description" content="Buro is a local workspace for coding agents. Connect a model, run tasks in separate Git worktrees, inspect checks and apply changes.">
+<meta property="og:image" content="https://burohq.dev/assets/social.png">
+<meta property="og:image:alt" content="Buro: a workspace for coding agents">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/docs.css"><script src="/script.js" defer></script><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://burohq.dev/#website", "url": "https://burohq.dev/", "name": "Buro — A local workspace for coding agents", "description": "Buro is a local workspace for coding agents. Connect a model, run tasks in separate Git worktrees, inspect checks and apply changes.", "inLanguage": "en"}]</script></head>
+<body class="home-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap">
+<a href="/" class="brand" aria-label="Buro home">
+<img src="/assets/logo.svg" alt="Buro" width="116" height="49">
+</a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="/getting-started/">Getting started</a>
+<a href="/models/">Models</a>
+<a href="/benchmarks/">Benchmarks</a>
+<a href="/architecture/">Architecture</a>
+</nav>
+<a class="nav-source" href="https://github.com/buro-hq/buro">GitHub <span aria-hidden="true">↗</span>
+</a>
+</header>
+<main id="main">
+<!-- content:start -->
+<section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">
-            <span class="tiny-mark" aria-hidden="true">✳</span> A workspace for coding agents
+            <span class="tiny-mark" aria-hidden="true">✳</span> Open-source coding workspace
           </p>
-          <h1 id="hero-title">
-            Your models.<br />Your work.<br /><span class="serif">In view.</span>
-          </h1>
+          <h1 id="hero-title">A workspace<br>for coding<br>
+<span class="serif">agents.</span>
+</h1>
           <p class="hero-description">
-            Turn a task into changes you can inspect. Run agents across models, see what actually
-            passed, and bring the result back to your project.
+            Connect a repo and a model. Run a task in a separate worktree, inspect the diff and command results, then apply the changes.
           </p>
           <div class="actions">
             <a class="button primary" href="#start">Run Buro locally</a
-            ><a class="text-link" href="#cases"
-              >Explore a real run <span aria-hidden="true">↗</span></a
+            >
+<a class="text-link" href="#cases"
+              >See the recorded result <span aria-hidden="true">↗</span>
+</a
             >
           </div>
-          <p class="small hero-meta">Open source · Local workspace · Bring your model</p>
+          <p class="small hero-meta">Open source · Runs locally</p>
         </div>
         <div class="hero-art">
           <div class="art-top">
-            <span>ONE TASK. AN INSPECTABLE RESULT.</span><span class="art-edition">BURO / 01</span>
+            <span>DEEPSEEK FLASH · PYTHON FIX</span>
+<span class="art-edition">BURO / 01</span>
           </div>
           <article class="run-window" aria-label="Recorded DeepSeek Flash run, reconstructed view">
             <div class="window-bar">
               <div class="window-project">
-                <img src="assets/icon.svg" width="22" height="22" alt="" /><span
-                  >link-checker <span class="muted">/ run</span></span
+                <img src="assets/icon.svg" width="22" height="22" alt="" />
+<span
+                  >link-checker <span class="muted">/ run</span>
+</span
                 >
               </div>
               <span class="label success">Completed</span>
@@ -81,11 +76,13 @@
               <div class="run-model">
                 <span class="model-monogram">D</span>
                 <div>
-                  <strong>DeepSeek Flash</strong><span>Python · isolated project copy</span>
+                  <strong>DeepSeek Flash</strong>
+<span>Python · isolated project copy</span>
                 </div>
-                <span class="run-time">41.6<span>s</span></span>
+                <span class="run-time">41.6<span>s</span>
+</span>
               </div>
-              <h2>One malformed link.<br />No more broken scans.</h2>
+              <h2>Handle a malformed<br>link without stopping.</h2>
               <div class="tabs" role="tablist" aria-label="Explore the recorded run">
                 <button
                   type="button"
@@ -130,12 +127,16 @@
                   and existing diagnostics. Add regression tests.
                 </p>
                 <div class="file-row">
-                  <span class="file-icon">PY</span><code>scripts/check_links.py</code
-                  ><span class="muted">edited</span>
+                  <span class="file-icon">PY</span>
+<code>scripts/check_links.py</code
+                  >
+<span class="muted">edited</span>
                 </div>
                 <div class="file-row">
-                  <span class="file-icon">PY</span><code>tests/test_invalid_destinations.py</code
-                  ><span class="muted">added</span>
+                  <span class="file-icon">PY</span>
+<code>tests/test_invalid_destinations.py</code
+                  >
+<span class="muted">added</span>
                 </div>
               </div>
               <div
@@ -169,7 +170,8 @@
                   <span class="check-icon">✓</span>
                   <div>
                     <strong>New regression suite</strong
-                    ><span>7 tests passed · fresh verification</span>
+                    >
+<span>7 tests passed · fresh verification</span>
                   </div>
                   <code>exit 0</code>
                 </div>
@@ -177,7 +179,8 @@
                   <span class="check-icon">✓</span>
                   <div>
                     <strong>Python AST parsing</strong
-                    ><span>Both changed files · fresh verification</span>
+                    >
+<span>Both changed files · fresh verification</span>
                   </div>
                   <code>exit 0</code>
                 </div>
@@ -188,14 +191,20 @@
               </div>
             </div>
             <div class="window-bottom">
-              <span><span class="dot" aria-hidden="true"></span> Worktree preserved</span
-              ><span>10 requests <span class="separator">/</span> 2 changed files</span>
+              <span>
+<span class="dot" aria-hidden="true">
+</span> Worktree preserved</span
+              >
+<span>10 requests <span class="separator">/</span> 2 changed files</span>
             </div>
           </article>
           <div class="art-caption">
-            <span class="caption-line"></span
-            ><span>Recorded run, reconstructed view.<br />Real evidence. No live inference.</span
-            ><a
+            <span class="caption-line">
+</span
+            >
+<span>Reconstruction of a saved run.<br />This example does not call a model.</span
+            >
+<a
               href="https://github.com/buro-hq/buro/blob/master/docs/DEEPSEEK-FLASH-CONTROL-2026-11-30.md"
               aria-label="Read the full DeepSeek Flash run report"
               >Read the report ↗</a
@@ -204,20 +213,24 @@
         </div>
       </section>
       <div class="connection-strip wrap">
-        <span class="eyebrow">One workspace.<br />Different engines.</span>
+        <span class="eyebrow">Supported<br />connections</span>
         <div class="connection-list">
-          <span>Ollama</span><span>DeepSeek</span><span>OpenAI compatible</span
-          ><span>Codex CLI</span>
+          <span>Ollama</span>
+<span>DeepSeek</span>
+<span>OpenAI compatible</span
+          >
+<span>Codex CLI</span>
         </div>
-        <span class="small connection-note">Local or cloud.<br />Your connection.</span>
+        <span class="small connection-note">Local services<br />and cloud APIs</span>
       </div>
       <section class="section wrap workflow" id="workflow">
         <div class="section-heading">
-          <p class="eyebrow">The useful part</p>
-          <h2>Less reconstructing.<br />More <span class="serif">understanding.</span></h2>
+          <p class="eyebrow">Run history</p>
+          <h2>Inspect each<br>
+<span class="serif">attempt.</span>
+</h2>
           <p>
-            Files, conversations, checks and the final answer belong together. Buro keeps that trail
-            attached to the attempt.
+            Open a run to read its conversations, review the diff and see the commands it executed.
           </p>
         </div>
         <div class="workflow-layout">
@@ -226,52 +239,63 @@
             aria-label="Repository to isolated attempt to evidence to explicit apply"
           >
             <div class="diagram-top">
-              <span class="mono">YOUR PROJECT</span><span class="label">Git repository</span>
+              <span class="mono">YOUR PROJECT</span>
+<span class="label">Git repository</span>
             </div>
-            <div class="repo-lines"><span></span><span></span><span></span></div>
-            <div class="diagram-branch"><span>Separate worktree</span></div>
+            <div class="repo-lines">
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</div>
+            <div class="diagram-branch">
+<span>Separate worktree</span>
+</div>
             <div class="diagram-run">
               <img src="assets/icon.svg" alt="" width="30" height="30" />
               <div>
-                <strong>An attempt of its own</strong
-                ><span>Your model + optional collaborators</span>
+                <strong>A separate attempt</strong
+                >
+<span>Your model + optional collaborators</span>
               </div>
             </div>
             <div class="diagram-evidence">
-              <span>Changes</span><span>Checks</span><span>History</span>
+              <span>Changes</span>
+<span>Checks</span>
+<span>History</span>
             </div>
             <div class="diagram-apply">
-              <span class="mono">INSPECT → APPLY</span><span>You choose when.</span>
+              <span class="mono">INSPECT → APPLY</span>
+<span>You choose when.</span>
             </div>
           </div>
           <div class="feature-rows">
             <article>
               <span class="feature-symbol" aria-hidden="true">⤴</span>
               <div>
-                <h3>Room to try. A clear way back.</h3>
+                <h3>Changes stay in a separate worktree.</h3>
                 <p>
-                  Each run has its own worktree. Review its patch before applying it. Your existing
-                  edits form the baseline, rather than becoming the agent’s claimed work.
+                  Each run has its own worktree. Review its patch before applying it. Your existing edits are kept out of the agent’s result patch.
                 </p>
               </div>
             </article>
             <article>
               <span class="feature-symbol" aria-hidden="true">⌘</span>
               <div>
-                <h3>Facts alongside the answer.</h3>
+                <h3>Read the recorded command results.</h3>
                 <p>
-                  Inspect observed commands and exit codes separately from model claims. Interrupted
-                  work keeps a checkpoint of files, checks and actions with an unknown outcome.
+                  Read command output and exit codes alongside the model’s answer. Interrupted runs retain changed files, check results and actions whose outcome is unknown.
                 </p>
               </div>
             </article>
             <article>
               <span class="feature-symbol" aria-hidden="true">⇄</span>
               <div>
-                <h3>Flexible by configuration.</h3>
+                <h3>Choose the model and participants.</h3>
                 <p>
-                  Change a session’s model, edit a participant or enable review. Start solo; bring
-                  in collaborators when they add value. No mandatory planner or fixed team sequence.
+                  Change a session’s model, edit a participant or enable review. Start with one agent and add collaborators or review if the task needs them.
                 </p>
               </div>
             </article>
@@ -281,8 +305,10 @@
       <section class="cases-section" id="cases">
         <div class="wrap section">
           <div class="section-heading case-heading">
-            <p class="eyebrow">From the workbench · 30 Nov 2026</p>
-            <h2>Show the work.<br /><span class="serif">Keep the caveats.</span></h2>
+            <p class="eyebrow">Recorded fixes · 30 Nov 2026</p>
+            <h2>Bug fixes<br>
+<span class="serif">we checked.</span>
+</h2>
             <p>
               Individual trials on isolated project copies. Accepted code, passing tests and an
               accurate final answer are separate questions.
@@ -292,7 +318,8 @@
             <article class="case featured">
               <div class="case-top">
                 <span class="mono">PYTHON / BUG FIX</span
-                ><span class="label success">Accepted</span>
+                >
+<span class="label success">Accepted</span>
               </div>
               <h3>A bad URL should not<br />stop a link scan.</h3>
               <p>
@@ -301,11 +328,19 @@
               </p>
               <div class="case-metrics">
                 <div>
-                  <strong>41.6<span>s</span></strong
-                  ><span>whole run</span>
+                  <strong>41.6<span>s</span>
+</strong
+                  >
+<span>whole run</span>
                 </div>
-                <div><strong>7</strong><span>new tests passed</span></div>
-                <div><strong>10</strong><span>requests</span></div>
+                <div>
+<strong>7</strong>
+<span>new tests passed</span>
+</div>
+                <div>
+<strong>10</strong>
+<span>requests</span>
+</div>
               </div>
               <p class="case-boundary">
                 10 independent behavior cases passed. One trial, 32K context, 8192 output tokens.
@@ -314,42 +349,49 @@
               <a
                 class="text-link"
                 href="https://github.com/buro-hq/buro/blob/master/docs/DEEPSEEK-FLASH-CONTROL-2026-11-30.md"
-                >Read evidence <span aria-hidden="true">↗</span></a
+                >Read evidence <span aria-hidden="true">↗</span>
+</a
               >
             </article>
             <article class="case">
               <div class="case-top">
                 <span class="mono">TYPESCRIPT / DOMAIN MATCHING</span
-                ><span class="label caution">Code passed</span>
+                >
+<span class="label caution">Code passed</span>
               </div>
-              <h3>The patch worked.<br />The report needed care.</h3>
+              <h3>A domain fix with<br>an inaccurate final example.</h3>
               <p>
                 MiMo corrected a domain suffix check. The source passed tests, independent behavior
                 cases, lint, types and build.
               </p>
               <div class="case-metrics">
                 <div>
-                  <strong>75.4<span>s</span></strong
-                  ><span>whole run</span>
+                  <strong>75.4<span>s</span>
+</strong
+                  >
+<span>whole run</span>
                 </div>
-                <div><strong>46</strong><span>tests passed</span></div>
+                <div>
+<strong>46</strong>
+<span>tests passed</span>
+</div>
               </div>
               <p class="case-boundary">
                 The final example added a nonexistent <code>.trim()</code>. Code and checks passed;
-                strict report acceptance failed. Buro does not turn a completion status into proof
-                of correctness.
+                strict report acceptance failed.
               </p>
               <a
                 class="text-link"
                 href="https://github.com/buro-hq/buro/blob/master/docs/VERIFICATION-SELECTION-2026-11-30.md"
-                >Read evidence <span aria-hidden="true">↗</span></a
+                >Read evidence <span aria-hidden="true">↗</span>
+</a
               >
             </article>
           </div>
           <div class="use-case-strip">
             <div>
-              <span class="eyebrow">Good starting points</span>
-              <h3>Small enough to check.<br />Useful enough to delegate.</h3>
+              <span class="eyebrow">Tasks to try first</span>
+              <h3>Start with a bounded task.</h3>
             </div>
             <ul>
               <li>Bounded bug fixes with regression tests</li>
@@ -357,25 +399,25 @@
               <li>Focused review with explicit scope and checks</li>
             </ul>
             <p>
-              Large autonomous features and reliable planner-led teams still need evidence. Start
-              with a clear result and a way to verify it.
+              We have not established reliable delivery for large features or planner-led teams. Give the agent a clear result and a way to check it.
             </p>
           </div>
         </div>
       </section>
       <section class="section wrap comparison" id="compare">
         <div class="section-heading">
-          <p class="eyebrow">Choose the right layer</p>
-          <h2>A workspace is a choice.<br />So is <span class="serif">the model.</span></h2>
+          <p class="eyebrow">Tools and model connections</p>
+          <h2>Choose a workflow<br>
+<span class="serif">and a model.</span>
+</h2>
           <p>
-            Buro organizes the work. Models supply the reasoning. Compare them on different
-            questions.
+            The first table compares workflow features. The task table records results from two model connections inside Buro.
           </p>
         </div>
         <div class="comparison-block">
           <div class="comparison-title">
             <span class="mono">01 / WORKFLOW TOOLS</span>
-            <p>Where do you want to work?</p>
+            <p>Workflow tools</p>
           </div>
           <div
             class="table-scroll"
@@ -398,19 +440,17 @@
                     <span class="table-tag">Early / open source</span>
                   </th>
                   <td>
-                    Local workspace for inspectable attempts across configured model connections.
+                    Local workspace for running and reviewing tasks with different model connections.
                   </td>
                   <td>
-                    Explicit patch application, saved run history and command evidence. More setup
-                    and less maturity than established tools.
+                    Explicit patch application, saved history and recorded checks. Early development; setup requires Node.js and Git.
                   </td>
                 </tr>
                 <tr>
                   <th scope="row">Cursor</th>
                   <td>Agent work alongside an editor and in its Agents Window.</td>
                   <td>
-                    Already supports isolated Git worktrees. A strong fit when the editing
-                    environment is central to the workflow.
+                    Supports isolated Git worktrees and an editor-centered workflow.
                     <a
                       href="https://cursor.com/docs/configuration/worktrees"
                       aria-label="Cursor worktrees documentation"
@@ -422,8 +462,7 @@
                   <th scope="row">Claude Code</th>
                   <td>Terminal agent with configurable subagents and tool permissions.</td>
                   <td>
-                    Already supports specialized collaborators. Buro’s reason to exist is the
-                    configurable workspace and evidence trail, rather than subagents alone.
+                    Configure each subagent’s context and permitted tools.
                     <a
                       href="https://code.claude.com/docs/en/sub-agents"
                       aria-label="Claude Code subagents documentation"
@@ -435,8 +474,7 @@
                   <th scope="row">Codex</th>
                   <td>Coding-agent app and CLI with isolated worktree workflows.</td>
                   <td>
-                    Already supports worktrees. Buro can also connect the installed Codex CLI as an
-                    engine in its own workspace.
+                    The installed Codex client can also run tasks inside Buro.
                     <a
                       href="https://developers.openai.com/codex/environments/git-worktrees"
                       aria-label="Codex worktrees documentation"
@@ -449,7 +487,7 @@
                   <td>A task-oriented agent platform with repository workflows.</td>
                   <td>
                     Its tutorials cover small feature additions, regression tests and bug fixes.
-                    Those scenarios helped shape this suite; OpenHands itself was not run here.
+                    We used those examples to choose task categories. OpenHands was not run in this study.
                     <a
                       href="https://docs.openhands.dev/openhands/usage/get-started/tutorials"
                       aria-label="OpenHands tutorial examples"
@@ -468,11 +506,9 @@
         <div class="benchmark-block" id="benchmarks">
           <div class="model-intro">
             <span class="mono">02 / REPRODUCIBLE TASKS · 30 NOV 2026</span>
-            <h3>Same tasks.<br />Visible outcomes.</h3>
+            <h3>Three tasks,<br>two connection profiles.</h3>
             <p>
-              Three original projects, run through Flash and native Codex inside Buro. One trial per
-              profile and task, with a separate native recovery check. Source, tests and
-              final-report accuracy are assessed separately.
+              We ran each project once with Flash and once with native Codex in Buro. The native storefront task was repeated after an adapter change. Code, tests and final answers are checked separately.
             </p>
           </div>
           <div
@@ -495,24 +531,36 @@
                   <th scope="row">
                     Issue search<span class="table-tag">Issueboard / bug fix</span>
                   </th>
-                  <td><strong>26.4s</strong><br />Source + checks passed</td>
-                  <td><strong>68.9s</strong><br />Source + checks passed</td>
+                  <td>
+<strong>26.4s</strong>
+<br />Code and checks passed</td>
+                  <td>
+<strong>68.9s</strong>
+<br />Code and checks passed</td>
                   <td>12 behavior cases; regression tests detect the original bug.</td>
                 </tr>
                 <tr>
                   <th scope="row">
                     CSV export<span class="table-tag">Notebox / CLI feature</span>
                   </th>
-                  <td><strong>39.4s</strong><br />Source + checks passed*</td>
-                  <td><strong>79.6s</strong><br />Source + checks passed</td>
+                  <td>
+<strong>39.4s</strong>
+<br />Code and checks passed*</td>
+                  <td>
+<strong>79.6s</strong>
+<br />Code and checks passed</td>
                   <td>CSV quoting, Unicode, formula defense, preserved JSON and CLI behavior.</td>
                 </tr>
                 <tr>
                   <th scope="row">
                     Catalog search + stock<span class="table-tag">PocketShop / API + UI</span>
                   </th>
-                  <td><strong>84.4s</strong><br />Source + checks passed</td>
-                  <td><strong>18.1s</strong><br />Refused before host-tool use; no changes</td>
+                  <td>
+<strong>84.4s</strong>
+<br />Code and checks passed</td>
+                  <td>
+<strong>18.1s</strong>
+<br />Refused before host-tool use; no changes</td>
                   <td>Catalog/API cases and a browser check with a mocked documented API.</td>
                 </tr>
               </tbody>
@@ -532,21 +580,24 @@
           </p>
           <div class="benchmark-cost">
             <div>
-              <strong>~$0.019</strong><span>Flash batch estimate at applicable off-peak rates</span>
+              <strong>~$0.019</strong>
+<span>Flash batch estimate at applicable off-peak rates</span>
             </div>
             <p>
               ~$0.038 using conservative peak rates. All three tasks included. Native subscription
-              cost is unknown. Dated estimates, no provider invoice observed.
+              cost is unknown. Dated estimates, not verified against a provider invoice.
             </p>
             <a
               class="text-link"
               href="https://github.com/buro-hq/buro/blob/master/docs/PRODUCT-VALIDATION-2026-11-30.md"
-              >Protocol &amp; full evidence <span aria-hidden="true">↗</span></a
+              >Protocol &amp; full evidence <span aria-hidden="true">↗</span>
+</a
             >
           </div>
           <div class="task-examples" aria-label="Example tasks">
             <details>
-              <summary>Issueboard<span>Issue-tracker pattern</span></summary>
+              <summary>Issueboard<span>Issue-tracker pattern</span>
+</summary>
               <p>
                 Fix combined query and status filters, then paginate only the matches. Preserve
                 order, handle a zero limit and add regression tests.
@@ -554,7 +605,8 @@
               <code>npm test<br />npm run check</code>
             </details>
             <details>
-              <summary>Notebox<span>Notes-export pattern</span></summary>
+              <summary>Notebox<span>Notes-export pattern</span>
+</summary>
               <p>
                 Add CSV export with safe formula handling and correct quoting. Keep the existing
                 JSON format and CLI defaults unchanged.
@@ -562,7 +614,8 @@
               <code>python3 -B -m unittest discover -s tests -v</code>
             </details>
             <details>
-              <summary>PocketShop<span>Storefront pattern</span></summary>
+              <summary>PocketShop<span>Storefront pattern</span>
+</summary>
               <p>
                 Add title/category search and a stock filter across API and UI. Keep the latest
                 request visible and render product names as text.
@@ -571,10 +624,8 @@
             </details>
           </div>
           <p class="small table-note">
-            Original compact fixtures inspired by official competitor workflow examples and familiar
-            product patterns. Cursor, Claude Code and OpenHands were researched, not
-            performance-tested. Different model/adapter profiles and native internal turns prevent a
-            model-only ranking.
+            Small sample projects based on issue trackers, notes apps and storefronts. Official competitor tutorials helped us choose the tasks. Cursor, Claude Code and OpenHands were researched, not
+            performance-tested. These results compare model connections, each with its own adapter and execution behavior.
             <a href="https://github.com/buro-hq/buro/blob/master/docs/EVALUATION.md"
               >Earlier model evaluations ↗</a
             >
@@ -583,27 +634,30 @@
       </section>
       <section class="efficiency wrap">
         <div class="efficiency-main">
-          <p class="eyebrow">Make cost visible</p>
-          <h2>More agents?<br /><span class="serif">Only with a reason.</span></h2>
+          <p class="eyebrow">Usage and budgets</p>
+          <h2>Track the cost<br>
+<span class="serif">of each attempt.</span>
+</h2>
         </div>
         <div class="efficiency-copy">
           <p>
-            Start solo. Buro keeps full history while fitting a smaller active context, can reuse
-            explicitly eligible checks, and records provider-reported usage across attempts.
+            Buro records provider-reported usage across attempts. It can keep a smaller active context and reuse eligible checks while retaining full history.
           </p>
           <p>
-            Set a shared budget when you need one. Review and collaborators are optional. Cached
-            tokens and fewer requests do not automatically mean a cheaper successful task.
+            Review and collaborators are optional. Set a shared budget for the task if you need one. Compare the cost of a completed task, including retries, rather than cached token counts alone.
           </p>
           <a class="text-link" href="https://github.com/buro-hq/buro/blob/master/docs/MODELS.md"
-            >Context, reuse &amp; budget details <span aria-hidden="true">↗</span></a
+            >Context, reuse &amp; budget details <span aria-hidden="true">↗</span>
+</a
           >
         </div>
       </section>
       <section class="section wrap start" id="start">
         <div class="start-copy">
-          <p class="eyebrow">Your next attempt</p>
-          <h2>Bring a repo.<br /><span class="serif">Make it a workspace.</span></h2>
+          <p class="eyebrow">Install Buro</p>
+          <h2>Run Buro<br>
+<span class="serif">on your machine.</span>
+</h2>
           <p>
             Node.js 24+, Git and a macOS or Linux host. Connect a model, choose a small task,
             inspect what happens.
@@ -614,7 +668,8 @@
         <div class="terminal">
           <div class="terminal-bar">
             <span>GET STARTED / LOCAL</span
-            ><button
+            >
+<button
               type="button"
               class="copy"
               id="copy-install"
@@ -628,7 +683,8 @@ cd buro
 npm ci
 npm start</code></pre>
           <p>Then connect a project and a model in the interface.</p>
-          <span id="copy-status" role="status" class="small"></span>
+          <span id="copy-status" role="status" class="small">
+</span>
         </div>
       </section>
       <section class="faq wrap" aria-labelledby="faq-title">
@@ -668,20 +724,49 @@ npm start</code></pre>
           </details>
         </div>
       </section>
-    </main>
-    <footer class="footer wrap">
-      <div>
-        <a href="#" class="brand" aria-label="Buro home"
-          ><img src="assets/logo.svg" alt="Buro" width="105" height="44"
-        /></a>
-        <p>Your models. Your workspace.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/buro-hq/buro">Source</a
-        ><a href="https://github.com/buro-hq/buro/blob/master/README.md">Documentation</a
-        ><a href="https://github.com/buro-hq/buro/blob/master/docs/EVALUATION.md">Evidence</a>
-      </div>
-      <span class="small">© 2026 Buro · MIT</span>
-    </footer>
-  </body>
+<!-- content:end -->
+<section class="site-directory wrap">
+<p class="eyebrow">GUIDES</p>
+<h2>Documentation and results</h2>
+<div>
+<a href="/getting-started/">
+<strong>Getting started</strong>
+<p>Install Buro on macOS or Linux, connect a Git project and model, then inspect and apply your first patch.</p>
+<span aria-hidden="true">↗</span>
+</a>
+<a href="/models/">
+<strong>Models</strong>
+<p>Set up Ollama, DeepSeek, compatible APIs or native Codex in Buro. Learn how context settings, recorded usage and optional budgets work.</p>
+<span aria-hidden="true">↗</span>
+</a>
+<a href="/benchmarks/">
+<strong>Benchmarks</strong>
+<p>Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.</p>
+<span aria-hidden="true">↗</span>
+</a>
+<a href="/architecture/">
+<strong>Architecture</strong>
+<p>How Buro connects models, sessions and tools to isolated Git worktrees. Read about history, recovery, access and module boundaries.</p>
+<span aria-hidden="true">↗</span>
+</a>
+</div>
+</section>
+</main>
+<footer class="footer wrap">
+<div>
+<a href="/" class="brand" aria-label="Buro home">
+<img src="/assets/logo.svg" alt="Buro" width="105" height="44">
+</a>
+<p>A local workspace for coding agents.</p>
+</div>
+<div class="footer-links">
+<a href="/getting-started/">Getting started</a>
+<a href="/models/">Models</a>
+<a href="/benchmarks/">Benchmarks</a>
+<a href="/architecture/">Architecture</a>
+<a href="https://github.com/buro-hq/buro">Source</a>
+</div>
+<span class="small">© 2026 Buro · MIT</span>
+</footer>
+</body>
 </html>

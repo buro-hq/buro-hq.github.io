@@ -1,0 +1,94 @@
+{
+  "origin": "https://burohq.dev",
+  "sourceRevision": "5c0d1545de2158d3477346204cc0a7b60a75484a",
+  "pages": [
+    {
+      "slug": "",
+      "label": "Home",
+      "title": "Buro — A local workspace for coding agents",
+      "description": "Buro is a local workspace for coding agents. Connect a model, run tasks in separate Git worktrees, inspect checks and apply changes.",
+      "updated": "2026-11-30"
+    },
+    {
+      "slug": "getting-started",
+      "label": "Getting started",
+      "title": "Get started with Buro | Local coding agent workspace",
+      "description": "Install Buro on macOS or Linux, connect a Git project and model, then inspect and apply your first patch.",
+      "eyebrow": "INSTALLATION AND FIRST RUN",
+      "heading": "Get started<br><em>with Buro.</em>",
+      "lede": "Install Buro, connect a Git project and a model, then run a small task. Review the diff and check results before applying the patch.",
+      "updated": "2026-11-30",
+      "source": "README.md",
+      "toc": [
+        ["requirements", "Before you start"],
+        ["install", "Install and launch"],
+        ["connect", "Connect a project and model"],
+        ["first-task", "Choose a first task"],
+        ["inspect", "Inspect and apply"],
+        ["troubleshooting", "Troubleshooting"]
+      ],
+      "related": ["models", "benchmarks", "architecture"]
+    },
+    {
+      "slug": "models",
+      "label": "Models",
+      "title": "Connect models to Buro | Ollama, DeepSeek and Codex",
+      "description": "Set up Ollama, DeepSeek, compatible APIs or native Codex in Buro. Learn how context settings, recorded usage and optional budgets work.",
+      "eyebrow": "SUPPORTED CONNECTIONS",
+      "heading": "Model<br><em>connections.</em>",
+      "lede": "Buro connects to local model services, cloud APIs and an installed Codex client. Repository tools run on the Buro host.",
+      "updated": "2026-11-30",
+      "source": "docs/MODELS.md",
+      "toc": [
+        ["choose", "Choose a connection"],
+        ["ollama", "Ollama"],
+        ["deepseek", "DeepSeek"],
+        ["compatible", "Compatible APIs"],
+        ["codex", "Native Codex"],
+        ["context", "Context and capacity"],
+        ["usage", "Usage and budgets"]
+      ],
+      "related": ["getting-started", "benchmarks", "architecture"]
+    },
+    {
+      "slug": "benchmarks",
+      "label": "Benchmarks",
+      "title": "Buro coding task benchmarks | Results, checks and costs",
+      "description": "Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.",
+      "eyebrow": "RECORDED ON 30 NOVEMBER 2026",
+      "heading": "Task results<br><em>and costs.</em>",
+      "lede": "These records show what the agents changed, which checks passed and what the runs cost. Source code, tests and final answers are assessed separately.",
+      "updated": "2026-11-30",
+      "source": "docs/PRODUCT-VALIDATION-2026-11-30.md",
+      "toc": [
+        ["scope", "What was measured"],
+        ["results", "Compare the recorded runs"],
+        ["projects", "The three projects"],
+        ["costs", "Cost and cache"],
+        ["recovery", "Failed run and followup"],
+        ["method", "Method and reproduction"]
+      ],
+      "related": ["models", "architecture", "getting-started"]
+    },
+    {
+      "slug": "architecture",
+      "label": "Architecture",
+      "title": "Buro architecture | Sessions, tools and isolated worktrees",
+      "description": "How Buro connects models, sessions and tools to isolated Git worktrees. Read about history, recovery, access and module boundaries.",
+      "eyebrow": "APPLICATION STRUCTURE",
+      "heading": "How Buro<br><em>works.</em>",
+      "lede": "Buro runs a local service that connects models to repository tools. The service stores task state, starts isolated workspaces and records what each session does.",
+      "updated": "2026-11-30",
+      "source": "ARCHITECTURE.md",
+      "toc": [
+        ["overview", "Projects, tasks and runs"],
+        ["loop", "How a session runs"],
+        ["boundaries", "Module responsibilities"],
+        ["history", "History and recovery"],
+        ["access", "Access and native tools"],
+        ["extend", "Adding transports and tools"]
+      ],
+      "related": ["models", "benchmarks", "getting-started"]
+    }
+  ]
+}

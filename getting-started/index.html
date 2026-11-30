@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3e60b4">
+<title>Get started with Buro | Local coding agent workspace</title>
+<meta name="description" content="Install Buro on macOS or Linux, connect a Git project and model, then inspect and apply your first patch.">
+<link rel="canonical" href="https://burohq.dev/getting-started/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://burohq.dev/getting-started/">
+<meta property="og:title" content="Get started with Buro | Local coding agent workspace">
+<meta property="og:description" content="Install Buro on macOS or Linux, connect a Git project and model, then inspect and apply your first patch.">
+<meta property="og:image" content="https://burohq.dev/assets/social.png">
+<meta property="og:image:alt" content="Buro: a workspace for coding agents">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/docs.css"><script src="/script.js" defer></script><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://burohq.dev/getting-started/#webpage", "url": "https://burohq.dev/getting-started/", "name": "Get started with Buro | Local coding agent workspace", "description": "Install Buro on macOS or Linux, connect a Git project and model, then inspect and apply your first patch.", "inLanguage": "en", "dateModified": "2026-11-30", "isPartOf": {"@id": "https://burohq.dev/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Buro", "item": "https://burohq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Getting started", "item": "https://burohq.dev/getting-started/"}]}]</script></head>
+<body class="article-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap">
+<a href="/" class="brand" aria-label="Buro home">
+<img src="/assets/logo.svg" alt="Buro" width="116" height="49">
+</a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="/getting-started/" aria-current="page">Getting started</a>
+<a href="/models/">Models</a>
+<a href="/benchmarks/">Benchmarks</a>
+<a href="/architecture/">Architecture</a>
+</nav>
+<a class="nav-source" href="https://github.com/buro-hq/buro">GitHub <span aria-hidden="true">↗</span>
+</a>
+</header>
+<main id="main">
+<nav class="breadcrumbs wrap" aria-label="Breadcrumb">
+<ol>
+<li>
+<a href="/">Buro</a>
+</li>
+<li aria-current="page">Getting started</li>
+</ol>
+</nav>
+<header class="doc-hero wrap">
+<div>
+<p class="eyebrow">INSTALLATION AND FIRST RUN</p>
+<h1>Get started<br>
+<em>with Buro.</em>
+</h1>
+<p class="doc-lede">Install Buro, connect a Git project and a model, then run a small task. Review the diff and check results before applying the patch.</p>
+</div>
+<div class="doc-meta">
+<span>REVIEWED</span>
+<time datetime="2026-11-30">30 November 2026</time>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/README.md">Source at 5c0d154 ↗</a>
+</div>
+</header>
+<div class="doc-layout wrap">
+<aside class="doc-sidebar">
+<nav aria-label="On this page">
+<span class="mono">ON THIS PAGE</span>
+<a href="#requirements">Before you start</a>
+<a href="#install">Install and launch</a>
+<a href="#connect">Connect a project and model</a>
+<a href="#first-task">Choose a first task</a>
+<a href="#inspect">Inspect and apply</a>
+<a href="#troubleshooting">Troubleshooting</a>
+</nav>
+<a class="sidebar-source" href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/README.md">Read the source <span aria-hidden="true">↗</span>
+</a>
+</aside>
+<article class="doc-content" aria-label="Getting started guide">
+<details class="mobile-toc">
+<summary>On this page</summary>
+<nav aria-label="Article sections">
+<a href="#requirements">Before you start</a>
+<a href="#install">Install and launch</a>
+<a href="#connect">Connect a project and model</a>
+<a href="#first-task">Choose a first task</a>
+<a href="#inspect">Inspect and apply</a>
+<a href="#troubleshooting">Troubleshooting</a>
+</nav>
+</details>
+<!-- content:start -->
+<section id="requirements">
+<h2>Before you start</h2>
+<p>You need <strong>Node.js 24 or newer, npm and Git</strong> on macOS or Linux. Commands use macOS <code>sandbox-exec</code> or Linux <code>bubblewrap</code>. Install bubblewrap with your Linux distribution’s package manager if it is missing.</p>
+<div class="requirement-grid">
+<div>
+<strong>Application host</strong>
+<span>macOS or Linux</span>
+</div>
+<div>
+<strong>Project</strong>
+<span>Git repository with a commit</span>
+</div>
+<div>
+<strong>Inference</strong>
+<span>A model service or installed Codex</span>
+</div>
+</div>
+<p>A model server may run on a separate computer, including Windows with Ollama. Repository tools still execute on the Buro host. Native Windows command execution is not currently supported.</p>
+<div class="code-block">
+<div class="code-bar">
+<span>Check your runtime</span>
+<button type="button" class="copy-code" data-copy-target="check-runtime" aria-label="Copy Check your runtime">Copy</button>
+</div><pre><code id="check-runtime" class="language-shell">node --version
+git --version</code></pre><span class="copy-status" role="status">
+</span>
+</div>
+</section>
+<section id="install">
+<h2>Install and launch</h2>
+<p>Clone the application and install its dependencies. The normal launcher starts the local service and interface, then opens an authenticated browser tab.</p>
+<div class="code-block">
+<div class="code-bar">
+<span>Installation commands</span>
+<button type="button" class="copy-code" data-copy-target="install-buro" aria-label="Copy Installation commands">Copy</button>
+</div><pre><code id="install-buro" class="language-shell">git clone https://github.com/buro-hq/buro.git
+cd buro
+npm ci
+npm start</code></pre><span class="copy-status" role="status">
+</span>
+</div>
+<p>The temporary credential is removed from the address bar after connection. Keep the launcher terminal open while working. <kbd>Ctrl</kbd> + <kbd>C</kbd> stops the service, model work and previews.</p>
+<aside class="doc-callout">
+<strong>Where data is stored</strong>
+<p>Application state and keys are stored in the private <code>.buro</code> directory by default. A configured cloud provider receives the context sent to it. Use a local endpoint when you need local inference.</p>
+</aside>
+<details class="guide-details">
+<summary>Start without opening a browser</summary>
+<div class="code-block">
+<div class="code-bar">
+<span>Headless launcher</span>
+<button type="button" class="copy-code" data-copy-target="headless-start" aria-label="Copy Headless launcher">Copy</button>
+</div><pre><code id="headless-start" class="language-shell">BURO_OPEN_BROWSER=0 npm start
+# In another terminal, open the authenticated interface:
+npm run cli -- open</code></pre><span class="copy-status" role="status">
+</span>
+</div>
+<p>Custom service and UI ports are available through <code>PROJECT_DAEMON_PORT</code> and <code>BURO_UI_PORT</code>. See the source README for the full environment options.</p>
+</details>
+</section>
+<section id="connect">
+<h2>Connect a project and a model</h2>
+<ol class="step-list">
+<li>
+<strong>Open Projects.</strong>
+<p>Connect the source directory you want to work with. Starting a run requires an existing Git repository with at least one commit.</p>
+</li>
+<li>
+<strong>Open Models.</strong>
+<p>Add a connection, choose its transport and fill in the endpoint or native model settings. Discover available IDs or enter one directly. Save the connection.</p>
+</li>
+<li>
+<strong>Choose an initial model.</strong>
+<p>Use a model that supports tool calls, with enough context for the task’s input and output. Saving a connection does not start a coding run.</p>
+</li>
+</ol>
+<p>The <a href="/models/">model connection guide</a> gives example configurations for Ollama, DeepSeek, compatible APIs and native Codex. You can add connections without restarting Buro.</p>
+</section>
+<section id="first-task">
+<h2>Choose a first task</h2>
+<p>Choose a small task with a clear check: a small bug with a regression test, a CLI option, or a focused API change. State the allowed files, relevant behavior and expected checks.</p>
+<div class="code-block">
+<div class="code-bar">
+<span>Example: Issueboard search bug</span>
+<button type="button" class="copy-code" data-copy-target="first-goal" aria-label="Copy Example: Issueboard search bug">Copy</button>
+</div><pre><code id="first-goal" class="language-text">Fix listIssues in src/issues.mjs in the Issueboard sample project.
+Searching for " login " with status="open" returns unrelated or completed
+issues and the wrong total.
+
+Trim the query and match titles case-insensitively. Combine query and
+status filters with AND; status="all" disables the status filter.
+Count matches before pagination, then apply offset and limit.
+Preserve input order, do not mutate inputs, and handle limit=0.
+Omitted options must keep their existing defaults. Valid offset and limit
+are nonnegative integers; do not add validation.
+
+Only change src/issues.mjs and tests/regression.test.mjs.
+Add regression tests that catch the original bug, then run the documented
+test and check scripts. Do not add dependencies or use the network.
+Work with one agent. Finish with changed paths, actual check results and
+anything left unverified.</code></pre><span class="copy-status" role="status">
+</span>
+</div>
+<p>This prompt is for the Issueboard sample project linked below. For your own project, replace the bug, allowed files and check commands with the ones that apply there.</p>
+<p>If the repository is unfamiliar, <strong>Research project</strong> starts an explicit read-only goal. Review the findings before choosing <strong>Save as project context</strong>. Saved findings describe their recorded checkout and can become stale.</p>
+<p>Create the goal, select the model and start an attempt. Review is disabled by default. Optional limits and collaborators can be chosen for the work; there is no required planning phase.</p>
+<a class="inline-card" href="/benchmarks/#projects">
+<strong>Need a reproducible example?</strong>
+<span>Explore the issue tracker, notes exporter and storefront tasks.</span>
+</a>
+</section>
+<section id="inspect">
+<h2>Inspect, then apply</h2>
+<div class="flow-strip">
+<span>Task</span>
+<i aria-hidden="true">→</i>
+<span>Isolated run</span>
+<i aria-hidden="true">→</i>
+<span>Diff + checks</span>
+<i aria-hidden="true">→</i>
+<span>Explicit apply</span>
+</div>
+<p>Each attempt gets its own Git worktree. Existing source edits form the baseline and are excluded from the agent’s result patch. In <strong>Runs</strong>, inspect the answer, conversations, changed files and saved observations.</p>
+<ul class="reading-list">
+<li>
+<strong>Read the diff.</strong> Check the requested behavior, scope and unrelated changes.</li>
+<li>
+<strong>Read actual check outcomes.</strong> An agent saying “passed” is different from an observed command and status.</li>
+<li>
+<strong>Check gaps.</strong> A completed turn does not prove code correctness or complete coverage.</li>
+</ul>
+<p>Choose <strong>Apply changes to project</strong> when the inspected result is ready. Previewing, applying and publishing a draft PR are separate explicit actions. A stopped attempt retains files and observations; continuing saved work starts a linked attempt.</p>
+<p>We checked installation, UI and CLI connections, diff review and patch application on a sample project. See the <a href="/benchmarks/#method">first-run validation</a>.</p>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting</h2>
+<div class="table-scroll">
+<table class="guide-table">
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The interface is disconnected</td>
+<td>Keep the launcher running. Use <code>npm run cli -- open</code> to open an authenticated tab, and check custom port settings.</td>
+</tr>
+<tr>
+<td>A run cannot prepare its workspace</td>
+<td>Confirm the connected directory is a Git repository with a commit and that the host has a supported command sandbox.</td>
+</tr>
+<tr>
+<td>A model rejects the request</td>
+<td>Check its exact ID, endpoint, credential and reported error. A provider’s advertised model name is connection-specific.</td>
+</tr>
+<tr>
+<td>Native Codex reports denied access</td>
+<td>Inspect which Buro tools were advertised and whether one actually returned an access error. Native built-ins and Buro host tools have separate boundaries.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Keep the diff and command records before retrying. If a command’s outcome is unknown, inspect its effects before running it again.</p>
+</section>
+<div class="source-list">
+<h3>Continue in the source</h3>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/README.md">Startup and CLI reference<span aria-hidden="true">↗</span>
+</a>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/STRUCTURE.md">Module ownership<span aria-hidden="true">↗</span>
+</a>
+</div>
+<!-- content:end -->
+</article>
+</div>
+<section class="related-pages wrap" aria-labelledby="next-reading">
+<h2 id="next-reading">Related guides</h2>
+<div>
+<a href="/models/">
+<span>Models</span>
+<p>Set up Ollama, DeepSeek, compatible APIs or native Codex in Buro. Learn how context settings, recorded usage and optional budgets work.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="/benchmarks/">
+<span>Benchmarks</span>
+<p>Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="/architecture/">
+<span>Architecture</span>
+<p>How Buro connects models, sessions and tools to isolated Git worktrees. Read about history, recovery, access and module boundaries.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+</div>
+</section>
+</main>
+<footer class="footer wrap">
+<div>
+<a href="/" class="brand" aria-label="Buro home">
+<img src="/assets/logo.svg" alt="Buro" width="105" height="44">
+</a>
+<p>A local workspace for coding agents.</p>
+</div>
+<div class="footer-links">
+<a href="/getting-started/">Getting started</a>
+<a href="/models/">Models</a>
+<a href="/benchmarks/">Benchmarks</a>
+<a href="/architecture/">Architecture</a>
+<a href="https://github.com/buro-hq/buro">Source</a>
+</div>
+<span class="small">© 2026 Buro · MIT</span>
+</footer>
+</body>
+</html>

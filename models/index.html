@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3e60b4">
+<title>Connect models to Buro | Ollama, DeepSeek and Codex</title>
+<meta name="description" content="Set up Ollama, DeepSeek, compatible APIs or native Codex in Buro. Learn how context settings, recorded usage and optional budgets work.">
+<link rel="canonical" href="https://burohq.dev/models/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://burohq.dev/models/">
+<meta property="og:title" content="Connect models to Buro | Ollama, DeepSeek and Codex">
+<meta property="og:description" content="Set up Ollama, DeepSeek, compatible APIs or native Codex in Buro. Learn how context settings, recorded usage and optional budgets work.">
+<meta property="og:image" content="https://burohq.dev/assets/social.png">
+<meta property="og:image:alt" content="Buro: a workspace for coding agents">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/docs.css"><script src="/script.js" defer></script><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://burohq.dev/models/#webpage", "url": "https://burohq.dev/models/", "name": "Connect models to Buro | Ollama, DeepSeek and Codex", "description": "Set up Ollama, DeepSeek, compatible APIs or native Codex in Buro. Learn how context settings, recorded usage and optional budgets work.", "inLanguage": "en", "dateModified": "2026-11-30", "isPartOf": {"@id": "https://burohq.dev/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Buro", "item": "https://burohq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Models", "item": "https://burohq.dev/models/"}]}]</script></head>
+<body class="article-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap">
+<a href="/" class="brand" aria-label="Buro home">
+<img src="/assets/logo.svg" alt="Buro" width="116" height="49">
+</a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="/getting-started/">Getting started</a>
+<a href="/models/" aria-current="page">Models</a>
+<a href="/benchmarks/">Benchmarks</a>
+<a href="/architecture/">Architecture</a>
+</nav>
+<a class="nav-source" href="https://github.com/buro-hq/buro">GitHub <span aria-hidden="true">↗</span>
+</a>
+</header>
+<main id="main">
+<nav class="breadcrumbs wrap" aria-label="Breadcrumb">
+<ol>
+<li>
+<a href="/">Buro</a>
+</li>
+<li aria-current="page">Models</li>
+</ol>
+</nav>
+<header class="doc-hero wrap">
+<div>
+<p class="eyebrow">SUPPORTED CONNECTIONS</p>
+<h1>Model<br>
+<em>connections.</em>
+</h1>
+<p class="doc-lede">Buro connects to local model services, cloud APIs and an installed Codex client. Repository tools run on the Buro host.</p>
+</div>
+<div class="doc-meta">
+<span>REVIEWED</span>
+<time datetime="2026-11-30">30 November 2026</time>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/MODELS.md">Source at 5c0d154 ↗</a>
+</div>
+</header>
+<div class="doc-layout wrap">
+<aside class="doc-sidebar">
+<nav aria-label="On this page">
+<span class="mono">ON THIS PAGE</span>
+<a href="#choose">Choose a connection</a>
+<a href="#ollama">Ollama</a>
+<a href="#deepseek">DeepSeek</a>
+<a href="#compatible">Compatible APIs</a>
+<a href="#codex">Native Codex</a>
+<a href="#context">Context and capacity</a>
+<a href="#usage">Usage and budgets</a>
+</nav>
+<a class="sidebar-source" href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/MODELS.md">Read the source <span aria-hidden="true">↗</span>
+</a>
+</aside>
+<article class="doc-content" aria-label="Models guide">
+<details class="mobile-toc">
+<summary>On this page</summary>
+<nav aria-label="Article sections">
+<a href="#choose">Choose a connection</a>
+<a href="#ollama">Ollama</a>
+<a href="#deepseek">DeepSeek</a>
+<a href="#compatible">Compatible APIs</a>
+<a href="#codex">Native Codex</a>
+<a href="#context">Context and capacity</a>
+<a href="#usage">Usage and budgets</a>
+</nav>
+</details>
+<!-- content:start -->
+<section id="choose">
+<h2>Choose where the model runs</h2>
+<p>Add a connection in <strong>Models</strong>, or use <code>models.save</code> through the CLI/API. A connection is application-wide; a run can override the default, and a session can select another model for its next request while keeping the saved conversation.</p>
+<div class="connection-map">
+<div>
+<span class="mono">BURO HOST</span>
+<strong>Repository · tools · history</strong>
+<span>macOS or Linux</span>
+</div>
+<span aria-hidden="true">⇄</span>
+<div>
+<span class="mono">MODEL CONNECTION</span>
+<strong>Local service · cloud API · Codex</strong>
+<span>Your chosen endpoint or client</span>
+</div>
+</div>
+<div class="table-scroll">
+<table class="guide-table">
+<thead>
+<tr>
+<th>Transport</th>
+<th>Use it for</th>
+<th>Connection input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="#ollama">Ollama</a>
+</td>
+<td>Native Ollama model service</td>
+<td>Base endpoint and installed model tag</td>
+</tr>
+<tr>
+<td>
+<a href="#deepseek">DeepSeek</a>
+</td>
+<td>DeepSeek API with thinking support</td>
+<td>Endpoint, offered model ID and key</td>
+</tr>
+<tr>
+<td>
+<a href="#compatible">OpenAI compatible</a>
+</td>
+<td>Compatible chat-completions endpoints</td>
+<td>Provider base URL, model and optional key</td>
+</tr>
+<tr>
+<td>
+<a href="#codex">Native Codex</a>
+</td>
+<td>The installed app-server and existing login</td>
+<td>A model supported by the installed client</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Discovery reads available model IDs without starting inference. If an endpoint has no catalogue, an ID can be entered directly. Capability and thinking support still depend on the actual model and endpoint.</p>
+</section>
+<section id="ollama">
+<h2>Ollama</h2>
+<p>Point the connection at the Ollama server’s base URL and choose an installed tag. The native transport uses Ollama’s API and its <code>think</code> setting. Replace the tag below with one returned by your service.</p>
+<div class="code-block">
+<div class="code-bar">
+<span>Ollama connection JSON</span>
+<button type="button" class="copy-code" data-copy-target="ollama-json" aria-label="Copy Ollama connection JSON">Copy</button>
+</div><pre><code id="ollama-json" class="language-json">{
+  &quot;configuration&quot;: {
+    &quot;name&quot;: &quot;Local Ollama&quot;,
+    &quot;transport&quot;: &quot;ollama&quot;,
+    &quot;endpoint&quot;: &quot;http://127.0.0.1:11434&quot;,
+    &quot;model&quot;: &quot;YOUR_INSTALLED_MODEL_TAG&quot;,
+    &quot;local&quot;: true,
+    &quot;thinking&quot;: true,
+    &quot;contextTokens&quot;: 32768,
+    &quot;outputTokens&quot;: 8192
+  },
+  &quot;default&quot;: true
+}</code></pre><span class="copy-status" role="status">
+</span>
+</div>
+<p>The example assumes Ollama is on the Buro host. For a separate model computer, use its reachable endpoint. Windows can host the remote model service; Buro’s repository tools remain on macOS/Linux.</p>
+<p>A local endpoint removes the cloud inference dependency for that connection. Try a small task with clear checks to see whether the model can use tools and finish the work.</p>
+</section>
+<section id="deepseek">
+<h2>DeepSeek</h2>
+<p>The dedicated transport sends the explicit DeepSeek <code>thinking</code> field. Thinking is enabled unless it is disabled in the saved configuration. Choose an ID your account currently offers; model names and prices belong to the provider.</p>
+<div class="code-block">
+<div class="code-bar">
+<span>DeepSeek connection JSON</span>
+<button type="button" class="copy-code" data-copy-target="deepseek-json" aria-label="Copy DeepSeek connection JSON">Copy</button>
+</div><pre><code id="deepseek-json" class="language-json">{
+  &quot;configuration&quot;: {
+    &quot;name&quot;: &quot;DeepSeek connection&quot;,
+    &quot;transport&quot;: &quot;deepseek&quot;,
+    &quot;endpoint&quot;: &quot;https://api.deepseek.com&quot;,
+    &quot;model&quot;: &quot;YOUR_DEEPSEEK_MODEL_ID&quot;,
+    &quot;thinking&quot;: true,
+    &quot;contextTokens&quot;: 32768,
+    &quot;outputTokens&quot;: 8192
+  },
+  &quot;apiKey&quot;: &quot;YOUR_PRIVATE_KEY&quot;,
+  &quot;default&quot;: true
+}</code></pre><span class="copy-status" role="status">
+</span>
+</div>
+<aside class="doc-callout">
+<strong>Keep credentials private</strong>
+<p>Save credential-bearing JSON outside the project and pass its path to the CLI, or use the Models editor. A saved key is not returned by the public model list. Omit <code>apiKey</code> when updating a connection to retain its key; <code>null</code> removes it.</p>
+</aside>
+<p>The current <a href="/benchmarks/#costs">recorded cost example</a> uses a dated rate card and reported usage. The estimate uses the rates recorded on that date and has not been checked against an invoice.</p>
+</section>
+<section id="compatible">
+<h2>OpenAI compatible APIs</h2>
+<p>Use the provider’s compatible base endpoint for model discovery and chat completions. An endpoint ending in <code>/v1</code> is appropriate when that prefix is part of its API. Replace every placeholder; the example host below is intentionally not a live service.</p>
+<div class="code-block">
+<div class="code-bar">
+<span>Compatible API connection JSON</span>
+<button type="button" class="copy-code" data-copy-target="compatible-json" aria-label="Copy Compatible API connection JSON">Copy</button>
+</div><pre><code id="compatible-json" class="language-json">{
+  &quot;configuration&quot;: {
+    &quot;name&quot;: &quot;Compatible API&quot;,
+    &quot;transport&quot;: &quot;openai-compatible&quot;,
+    &quot;endpoint&quot;: &quot;https://your-provider.example/v1&quot;,
+    &quot;model&quot;: &quot;YOUR_MODEL_ID&quot;,
+    &quot;contextTokens&quot;: 32768,
+    &quot;outputTokens&quot;: 8192
+  },
+  &quot;apiKey&quot;: &quot;YOUR_PRIVATE_KEY&quot;
+}</code></pre><span class="copy-status" role="status">
+</span>
+</div>
+<p>Support for tools, structured output and thinking varies by endpoint and model. <code>reasoningEffort</code> and reasoning budgets are explicit provider settings. A generic endpoint has no universal thinking switch.</p>
+</section>
+<section id="codex">
+<h2>Native Codex</h2>
+<p>The native connection starts the installed Codex app-server and can use its existing login. Select a model that client actually supports. Native execution feeds tool outcomes into the same Buro conversation and result workflow.</p>
+<div class="code-block">
+<div class="code-bar">
+<span>Native Codex connection JSON</span>
+<button type="button" class="copy-code" data-copy-target="codex-json" aria-label="Copy Native Codex connection JSON">Copy</button>
+</div><pre><code id="codex-json" class="language-json">{
+  &quot;configuration&quot;: {
+    &quot;name&quot;: &quot;Installed Codex&quot;,
+    &quot;transport&quot;: &quot;codex&quot;,
+    &quot;model&quot;: &quot;YOUR_CODEX_MODEL_ID&quot;,
+    &quot;options&quot;: {
+      &quot;processReuse&quot;: true,
+      &quot;threadReuse&quot;: false
+    }
+  },
+  &quot;default&quot;: true
+}</code></pre><span class="copy-status" role="status">
+</span>
+</div>
+<p>Controller processes are reused by default. Compatible in-memory thread reuse is a separate opt-in setting and is off in the example. Buro keeps the saved conversation for recovery. Switching models starts without the previous backend’s private continuation state.</p>
+<aside class="doc-callout">
+<strong>Built-ins and host tools are separate</strong>
+<p>The native permission profile restricts built-in filesystem, shell and network operations. Buro’s advertised dynamic tools execute on the host with their configured access. They may remain available when native built-in tools are restricted.</p>
+</aside>
+<p>The <a href="/benchmarks/#recovery">native storefront recovery</a> records an initial refusal without host-tool use and a separate accepted followup after clarifying that boundary.</p>
+</section>
+<section id="context">
+<h2>Context, output and shared capacity</h2>
+<p>
+<code>contextTokens</code> and <code>outputTokens</code> are explicit settings. Leave room for the requested output. Buro retains complete saved history when it reduces the active request view to fit context. Native turn totals are not measurements of one prompt’s size.</p>
+<p>
+<code>capacity</code> controls concurrent requests to a connection. Optional <code>resourceGroup</code> and <code>resourceCapacity</code> coordinate connections that share a GPU or another constrained inference resource. Set these values for the resources the connections share.</p>
+<p>Safe HTTP retries handle temporary generation failures; they do not replay commands already executed. Retries, collaborators and enabled review consume the configured shared work budget.</p>
+<details class="guide-details">
+<summary>Save a private connection through the CLI</summary>
+<div class="code-block">
+<div class="code-bar">
+<span>Save connection JSON</span>
+<button type="button" class="copy-code" data-copy-target="save-connection" aria-label="Copy Save connection JSON">Copy</button>
+</div><pre><code id="save-connection" class="language-shell">npm run cli -- models.save @/private/path/connection.json</code></pre><span class="copy-status" role="status">
+</span>
+</div>
+<p>Use your own private path. The JSON examples show API payloads; credentials should not be committed with the project.</p>
+</details>
+</section>
+<section id="usage">
+<h2>Usage and optional budgets</h2>
+<p>Prices are optional USD rates per million tokens: <code>inputPerMillion</code>, <code>cachedInputPerMillion</code>, <code>cacheWriteInputPerMillion</code> and <code>outputPerMillion</code>. Each transport attempt retains its model and price snapshot. Editing today’s price does not rewrite yesterday’s attempt.</p>
+<div class="fact-pair">
+<div>
+<strong>Estimated cost</strong>
+<p>Reported token counts and configured rates produce an estimate. If either is missing, the estimate is incomplete.</p>
+</div>
+<div>
+<strong>Missing cost data</strong>
+<p>Interrupted attempts may keep a budget reservation until their outcome is known. The cost of native subscription usage is shown as unknown.</p>
+</div>
+</div>
+<p>A shared budget can set <code>maxRequests</code> and <code>maxCostUsd</code>. A dollar limit requires configured prices and an upper cost bound for each request. Native turns do not expose that bound, so native dollar budgets are rejected before inference. Request-only native limits count host turns, not internal generations.</p>
+<p>Budgets, invocation limits and review are optional. The <a href="/benchmarks/">recorded evaluations</a> show how particular connections performed on coding tasks.</p>
+</section>
+<div class="source-list">
+<h3>Connection reference</h3>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/MODELS.md">Full model configuration and usage contract<span aria-hidden="true">↗</span>
+</a>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/WORK-CONTINUITY-2026-11-29.md">Shared budget and recovery semantics<span aria-hidden="true">↗</span>
+</a>
+</div>
+<!-- content:end -->
+</article>
+</div>
+<section class="related-pages wrap" aria-labelledby="next-reading">
+<h2 id="next-reading">Related guides</h2>
+<div>
+<a href="/getting-started/">
+<span>Getting started</span>
+<p>Install Buro on macOS or Linux, connect a Git project and model, then inspect and apply your first patch.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="/benchmarks/">
+<span>Benchmarks</span>
+<p>Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="/architecture/">
+<span>Architecture</span>
+<p>How Buro connects models, sessions and tools to isolated Git worktrees. Read about history, recovery, access and module boundaries.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+</div>
+</section>
+</main>
+<footer class="footer wrap">
+<div>
+<a href="/" class="brand" aria-label="Buro home">
+<img src="/assets/logo.svg" alt="Buro" width="105" height="44">
+</a>
+<p>A local workspace for coding agents.</p>
+</div>
+<div class="footer-links">
+<a href="/getting-started/">Getting started</a>
+<a href="/models/">Models</a>
+<a href="/benchmarks/">Benchmarks</a>
+<a href="/architecture/">Architecture</a>
+<a href="https://github.com/buro-hq/buro">Source</a>
+</div>
+<span class="small">© 2026 Buro · MIT</span>
+</footer>
+</body>
+</html>

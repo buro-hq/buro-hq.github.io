@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3e60b4">
+<title>Buro architecture | Sessions, tools and isolated worktrees</title>
+<meta name="description" content="How Buro connects models, sessions and tools to isolated Git worktrees. Read about history, recovery, access and module boundaries.">
+<link rel="canonical" href="https://burohq.dev/architecture/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://burohq.dev/architecture/">
+<meta property="og:title" content="Buro architecture | Sessions, tools and isolated worktrees">
+<meta property="og:description" content="How Buro connects models, sessions and tools to isolated Git worktrees. Read about history, recovery, access and module boundaries.">
+<meta property="og:image" content="https://burohq.dev/assets/social.png">
+<meta property="og:image:alt" content="Buro: a workspace for coding agents">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/docs.css"><script src="/script.js" defer></script><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://burohq.dev/architecture/#webpage", "url": "https://burohq.dev/architecture/", "name": "Buro architecture | Sessions, tools and isolated worktrees", "description": "How Buro connects models, sessions and tools to isolated Git worktrees. Read about history, recovery, access and module boundaries.", "inLanguage": "en", "dateModified": "2026-11-30", "isPartOf": {"@id": "https://burohq.dev/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Buro", "item": "https://burohq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Architecture", "item": "https://burohq.dev/architecture/"}]}]</script></head>
+<body class="article-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap">
+<a href="/" class="brand" aria-label="Buro home">
+<img src="/assets/logo.svg" alt="Buro" width="116" height="49">
+</a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="/getting-started/">Getting started</a>
+<a href="/models/">Models</a>
+<a href="/benchmarks/">Benchmarks</a>
+<a href="/architecture/" aria-current="page">Architecture</a>
+</nav>
+<a class="nav-source" href="https://github.com/buro-hq/buro">GitHub <span aria-hidden="true">↗</span>
+</a>
+</header>
+<main id="main">
+<nav class="breadcrumbs wrap" aria-label="Breadcrumb">
+<ol>
+<li>
+<a href="/">Buro</a>
+</li>
+<li aria-current="page">Architecture</li>
+</ol>
+</nav>
+<header class="doc-hero wrap">
+<div>
+<p class="eyebrow">APPLICATION STRUCTURE</p>
+<h1>How Buro<br>
+<em>works.</em>
+</h1>
+<p class="doc-lede">Buro runs a local service that connects models to repository tools. The service stores task state, starts isolated workspaces and records what each session does.</p>
+</div>
+<div class="doc-meta">
+<span>REVIEWED</span>
+<time datetime="2026-11-30">30 November 2026</time>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/ARCHITECTURE.md">Source at 5c0d154 ↗</a>
+</div>
+</header>
+<div class="doc-layout wrap">
+<aside class="doc-sidebar">
+<nav aria-label="On this page">
+<span class="mono">ON THIS PAGE</span>
+<a href="#overview">Projects, tasks and runs</a>
+<a href="#loop">How a session runs</a>
+<a href="#boundaries">Module responsibilities</a>
+<a href="#history">History and recovery</a>
+<a href="#access">Access and native tools</a>
+<a href="#extend">Adding transports and tools</a>
+</nav>
+<a class="sidebar-source" href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/ARCHITECTURE.md">Read the source <span aria-hidden="true">↗</span>
+</a>
+</aside>
+<article class="doc-content" aria-label="Architecture guide">
+<details class="mobile-toc">
+<summary>On this page</summary>
+<nav aria-label="Article sections">
+<a href="#overview">Projects, tasks and runs</a>
+<a href="#loop">How a session runs</a>
+<a href="#boundaries">Module responsibilities</a>
+<a href="#history">History and recovery</a>
+<a href="#access">Access and native tools</a>
+<a href="#extend">Adding transports and tools</a>
+</nav>
+</details>
+<!-- content:start -->
+<section id="overview">
+<h2>Projects, tasks and runs</h2>
+<p>A project points to a connected repository. A task contains the requested work and settings. Starting it creates a run with its own worktree, main session and result. That session can invite collaborators and switch models within the same run.</p>
+<div class="system-flow" aria-label="Connected project, task, isolated run, inspected result">
+<div>
+<span class="mono">PROJECT</span>
+<strong>A Git directory</strong>
+<p>Connected source and existing edits.</p>
+</div>
+<div>
+<span class="mono">TASK</span>
+<strong>A task description</strong>
+<p>Description, materials and options.</p>
+</div>
+<div>
+<span class="mono">RUN</span>
+<strong>An isolated attempt</strong>
+<p>Worktree, sessions and saved outcomes.</p>
+</div>
+<div>
+<span class="mono">RESULT</span>
+<strong>A diff to review</strong>
+<p>Changed files, check results and an Apply action.</p>
+</div>
+</div>
+<p>Existing source changes form the run’s baseline. Its result patch contains subsequent work. Different runs have separate worktrees; collaborators within one run share files and need to coordinate writes.</p>
+<p>The application host is macOS or Linux. A model endpoint may be remote. Repository commands still execute on the Buro host.</p>
+</section>
+<section id="loop">
+<h2>How a session runs</h2>
+<div class="loop-diagram">
+<div>
+<strong>Saved conversation</strong>
+<span>Saved messages and current assignment</span>
+</div>
+<span aria-hidden="true">↓</span>
+<div>
+<strong>Request view + selected backend</strong>
+<span>Selected context and supported backend continuation</span>
+</div>
+<span aria-hidden="true">↓</span>
+<div>
+<strong>Host tool dispatch</strong>
+<span>Tool access, workspace, cancellation and saved output</span>
+</div>
+<span aria-hidden="true">↓</span>
+<div>
+<strong>Save the tool result</strong>
+<span>Continue the same session or return its result</span>
+</div>
+</div>
+<p>The model response is saved before proposed tools execute. Incomplete proposals do not become actions. Expected tool errors are returned as observations the model can use. Safe HTTP retries repeat generation rather than replaying completed commands.</p>
+<p>The server composes features through ordinary method calls. UI and CLI call the same feature APIs. Notifications tell clients what to refresh; they do not orchestrate execution.</p>
+<aside class="doc-callout">
+<strong>Completion and acceptance are separate</strong>
+<p>A completed turn means a result was returned. If an enabled review stops before finishing, the run status shows that. Assess correctness from the changed files, check results and review.</p>
+</aside>
+</section>
+<section id="boundaries">
+<h2>Module responsibilities</h2>
+<div class="ownership-grid">
+<article>
+<code>agent/</code>
+<h3>Provider interfaces</h3>
+<p>Messages, completions, streams and protocol adapters, without an application dependency.</p>
+</article>
+<article>
+<code>modules/sessions/</code>
+<h3>Conversation lifetime</h3>
+<p>Identity, active turns, cancellation and persistence; request views, backend calls and tool evidence have separate owners.</p>
+</article>
+<article>
+<code>modules/tools/</code>
+<h3>Tool access</h3>
+<p>Advertised capabilities and execution share a registry that enforces selected tools and read-only access.</p>
+</article>
+<article>
+<code>modules/workspaces/</code>
+<h3>Isolated workspaces</h3>
+<p>Prepares an isolated Git workspace. The results module handles diff review and patch application.</p>
+</article>
+<article>
+<code>modules/usage/</code>
+<h3>Usage and budget checks</h3>
+<p>Records usage and prices for each attempt, reserves shared budget and tracks attempts with unknown cost.</p>
+</article>
+<article>
+<code>shared/contracts/</code>
+<h3>Shared API types</h3>
+<p>Common request/response contracts for the UI, CLI and automation; server internals remain with their features.</p>
+</article>
+</div>
+<p>The browser application under <code>src/</code> uses Feature-Sliced Design. Features own user actions, widgets compose them and entities hold reusable domain controls. Module public entries and import boundaries are recorded in the structure guide.</p>
+<p>Storage and execution adapters are injected at composition. Feature constructors receive dependencies rather than owning a shared mutable application snapshot.</p>
+</section>
+<section id="history">
+<h2>History and recovery</h2>
+<p>Saved messages remain portable. A request view selects context for the chosen model without rewriting the full conversation. Large tool outputs can be stored separately and read later, keeping them out of the current prompt.</p>
+<div class="history-layers">
+<div>
+<span>Retained</span>
+<strong>Full messages · files · receipts</strong>
+</div>
+<div>
+<span>Projected</span>
+<strong>Current assignment · selected history · checkpoint</strong>
+</div>
+<div>
+<span>Observed</span>
+<strong>Changed paths · command outcomes · unknown actions</strong>
+</div>
+</div>
+<p>When an attempt stops, a host checkpoint captures changed-file metadata and observed outcomes without another model call. Agent notes are marked as the agent’s claims. A retry retains files and inherited history while using a compact checkpoint in its active request; older exchanges remain readable on demand.</p>
+<p>Historical checks do not certify a new workspace, and unknown tool outcomes need inspection before repetition. Optional verification reuse depends on a matching captured code/environment fingerprint and explicit eligibility.</p>
+<p>Usage snapshots retain the model and prices of each attempt. Prompt sizing, native process reuse and reuse of check results are separate mechanisms. Their effect on cost needs to be measured on completed tasks.</p>
+</section>
+<section id="access">
+<h2>Access and native tools</h2>
+<p>Command and file tools use the OS command sandbox. Each run has a worktree for its files. The process sandbox restricts filesystem and network access. Read-only access and selected tools narrow the invocation’s actual scope.</p>
+<p>Native Codex proposals arrive through dynamic host tools. Its built-in filesystem, shell and network operations are deliberately restricted. Buro dispatches the advertised dynamic tools through the same host boundary and saves their portable outcomes.</p>
+<p>The <a href="/benchmarks/#recovery">native recovery experiment</a> recorded a refusal based on a permission claim, before any host tool was tried. Clarifying the adapter’s access explanation helped the recorded followup; it did not grant new rights.</p>
+<p>Private credentials and backend continuation stay out of public selectors and notifications. SQLite owns application records in module namespaces. Buro currently targets one local user; multi-tenant isolation is not implemented.</p>
+</section>
+<section id="extend">
+<h2>Adding transports and tools</h2>
+<ul class="reading-list">
+<li>
+<strong>Another model protocol:</strong> register a <code>ModelTransport</code> with normalization and declared configuration options.</li>
+<li>
+<strong>Another host operation:</strong> add a scoped tool with its effect and observed result.</li>
+<li>
+<strong>Another execution environment:</strong> supply command/workspace adapters through composition.</li>
+<li>
+<strong>A reusable participant:</strong> save an editable agent profile. Access is configured separately from the profile’s name.</li>
+</ul>
+<p>Collaboration and review use ordinary sessions. Review is disabled by default; round, inspection and reporting caps are unset unless configured. Optional per-invocation reporting reservations remain inside an explicit request allowance and do not add budget.</p>
+<p>A run can start with one agent; planning and collaboration are optional. The <a href="/benchmarks/">recorded tasks</a> show what we have checked so far.</p>
+</section>
+<div class="source-list">
+<h3>Read the implementation</h3>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/ARCHITECTURE.md">Architecture reference and diagrams<span aria-hidden="true">↗</span>
+</a>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/STRUCTURE.md">Module ownership and public entries<span aria-hidden="true">↗</span>
+</a>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/modules/application/create-application.ts">Composition root<span aria-hidden="true">↗</span>
+</a>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/modules/sessions/service.ts">Session loop<span aria-hidden="true">↗</span>
+</a>
+</div>
+<!-- content:end -->
+</article>
+</div>
+<section class="related-pages wrap" aria-labelledby="next-reading">
+<h2 id="next-reading">Related guides</h2>
+<div>
+<a href="/models/">
+<span>Models</span>
+<p>Set up Ollama, DeepSeek, compatible APIs or native Codex in Buro. Learn how context settings, recorded usage and optional budgets work.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="/benchmarks/">
+<span>Benchmarks</span>
+<p>Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="/getting-started/">
+<span>Getting started</span>
+<p>Install Buro on macOS or Linux, connect a Git project and model, then inspect and apply your first patch.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+</div>
+</section>
+</main>
+<footer class="footer wrap">
+<div>
+<a href="/" class="brand" aria-label="Buro home">
+<img src="/assets/logo.svg" alt="Buro" width="105" height="44">
+</a>
+<p>A local workspace for coding agents.</p>
+</div>
+<div class="footer-links">
+<a href="/getting-started/">Getting started</a>
+<a href="/models/">Models</a>
+<a href="/benchmarks/">Benchmarks</a>
+<a href="/architecture/">Architecture</a>
+<a href="https://github.com/buro-hq/buro">Source</a>
+</div>
+<span class="small">© 2026 Buro · MIT</span>
+</footer>
+</body>
+</html>

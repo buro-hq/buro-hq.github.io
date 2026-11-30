@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3e60b4">
+<title>Buro coding task benchmarks | Results, checks and costs</title>
+<meta name="description" content="Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.">
+<link rel="canonical" href="https://burohq.dev/benchmarks/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://burohq.dev/benchmarks/">
+<meta property="og:title" content="Buro coding task benchmarks | Results, checks and costs">
+<meta property="og:description" content="Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.">
+<meta property="og:image" content="https://burohq.dev/assets/social.png">
+<meta property="og:image:alt" content="Buro: a workspace for coding agents">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/docs.css"><script src="/script.js" defer></script><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://burohq.dev/benchmarks/#webpage", "url": "https://burohq.dev/benchmarks/", "name": "Buro coding task benchmarks | Results, checks and costs", "description": "Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.", "inLanguage": "en", "dateModified": "2026-11-30", "isPartOf": {"@id": "https://burohq.dev/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Buro", "item": "https://burohq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Benchmarks", "item": "https://burohq.dev/benchmarks/"}]}]</script></head>
+<body class="article-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap">
+<a href="/" class="brand" aria-label="Buro home">
+<img src="/assets/logo.svg" alt="Buro" width="116" height="49">
+</a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<a href="/getting-started/">Getting started</a>
+<a href="/models/">Models</a>
+<a href="/benchmarks/" aria-current="page">Benchmarks</a>
+<a href="/architecture/">Architecture</a>
+</nav>
+<a class="nav-source" href="https://github.com/buro-hq/buro">GitHub <span aria-hidden="true">↗</span>
+</a>
+</header>
+<main id="main">
+<nav class="breadcrumbs wrap" aria-label="Breadcrumb">
+<ol>
+<li>
+<a href="/">Buro</a>
+</li>
+<li aria-current="page">Benchmarks</li>
+</ol>
+</nav>
+<header class="doc-hero wrap">
+<div>
+<p class="eyebrow">RECORDED ON 30 NOVEMBER 2026</p>
+<h1>Task results<br>
+<em>and costs.</em>
+</h1>
+<p class="doc-lede">These records show what the agents changed, which checks passed and what the runs cost. Source code, tests and final answers are assessed separately.</p>
+</div>
+<div class="doc-meta">
+<span>REVIEWED</span>
+<time datetime="2026-11-30">30 November 2026</time>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/PRODUCT-VALIDATION-2026-11-30.md">Source at 5c0d154 ↗</a>
+</div>
+</header>
+<div class="doc-layout wrap">
+<aside class="doc-sidebar">
+<nav aria-label="On this page">
+<span class="mono">ON THIS PAGE</span>
+<a href="#scope">What was measured</a>
+<a href="#results">Compare the recorded runs</a>
+<a href="#projects">The three projects</a>
+<a href="#costs">Cost and cache</a>
+<a href="#recovery">Failed run and followup</a>
+<a href="#method">Method and reproduction</a>
+</nav>
+<a class="sidebar-source" href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/PRODUCT-VALIDATION-2026-11-30.md">Read the source <span aria-hidden="true">↗</span>
+</a>
+</aside>
+<article class="doc-content" aria-label="Benchmarks guide">
+<details class="mobile-toc">
+<summary>On this page</summary>
+<nav aria-label="Article sections">
+<a href="#scope">What was measured</a>
+<a href="#results">Compare the recorded runs</a>
+<a href="#projects">The three projects</a>
+<a href="#costs">Cost and cache</a>
+<a href="#recovery">Failed run and followup</a>
+<a href="#method">Method and reproduction</a>
+</nav>
+</details>
+<!-- content:start -->
+<section id="scope">
+<h2>What was measured</h2>
+<p>We ran three sample projects with DeepSeek Flash and native Codex <strong>inside Buro</strong>, once per connection and task. We then repeated the failed native storefront task after changing the adapter’s access explanation. Both attempts are shown below.</p>
+<p>The projects cover issue filtering, notes export and catalog browsing. Official competitor examples informed the task categories; Cursor, Claude Code and OpenHands were not performance-tested. The projects are deliberately small and dependency-free.</p>
+<div class="evidence-note">
+<strong>What counts as a pass?</strong>
+<p>We check the changed code, whether new tests catch the original bug, which commands ran and whether the final answer matches the record. A finished response can still fail these checks.</p>
+</div>
+</section>
+<section id="results">
+<h2>Compare the recorded runs</h2>
+<!-- benchmark-data:start -->
+<div class="bench-explorer" data-bench-explorer data-chart-max="200">
+<div class="bench-controls enhancement-only">
+<div>
+<label for="profile-filter">Model connection</label>
+<select id="profile-filter" data-filter="profile">
+<option value="all">All profiles</option>
+<option value="flash">DeepSeek Flash</option>
+<option value="native">Native Codex in Buro</option>
+</select>
+</div>
+<div>
+<label for="case-filter">Task</label>
+<select id="case-filter" data-filter="case">
+<option value="all">All tasks</option>
+<option value="issueboard">Issue search</option>
+<option value="notebox">CSV export</option>
+<option value="pocketshop">Catalog API + UI</option>
+</select>
+</div>
+<div>
+<label for="outcome-filter">Code and checks</label>
+<select id="outcome-filter" data-filter="accepted">
+<option value="all">All outcomes</option>
+<option value="true">Accepted</option>
+<option value="false">Not accepted</option>
+</select>
+</div>
+<label class="followup-filter">
+<input type="checkbox" data-followup checked> Include separate followup</label>
+</div>
+<div class="time-selector enhancement-only" role="group" aria-label="Timing boundary">
+<button type="button" data-time="total" aria-pressed="true">Including host checks</button>
+<button type="button" data-time="run" aria-pressed="false">Buro run only</button>
+</div>
+<div class="chart-caption">
+<p data-time-caption>Includes setup and the independent checks run afterward. Human review time was not measured.</p>
+<span>0–200s</span>
+</div>
+<div class="bar-chart">
+<div class="chart-group">
+<h3>Issue search</h3>
+<div class="chart-row benchmark-observation" data-profile="flash" data-case="issueboard" data-phase="baseline" data-accepted="true" data-run="26.441412041" data-total="27.11">
+<div class="chart-label">
+<strong>DeepSeek Flash</strong>
+<span class="outcome-pass">Code and checks passed</span>
+</div>
+<div class="bar-track" aria-hidden="true">
+<span class="bar-fill flash " style="width:13.555%">
+</span>
+</div>
+<span class="time-value">27.1s</span>
+</div>
+<div class="chart-row benchmark-observation" data-profile="native" data-case="issueboard" data-phase="baseline" data-accepted="true" data-run="68.908530875" data-total="69.612">
+<div class="chart-label">
+<strong>Native Codex in Buro</strong>
+<span class="outcome-pass">Code and checks passed</span>
+</div>
+<div class="bar-track" aria-hidden="true">
+<span class="bar-fill native " style="width:34.806%">
+</span>
+</div>
+<span class="time-value">69.6s</span>
+</div>
+</div>
+<div class="chart-group">
+<h3>CSV export</h3>
+<div class="chart-row benchmark-observation" data-profile="flash" data-case="notebox" data-phase="baseline" data-accepted="true" data-run="39.419653790999995" data-total="40.327">
+<div class="chart-label">
+<strong>DeepSeek Flash</strong>
+<span class="outcome-pass">Code and checks passed</span>
+</div>
+<div class="bar-track" aria-hidden="true">
+<span class="bar-fill flash " style="width:20.163%">
+</span>
+</div>
+<span class="time-value">40.3s</span>
+</div>
+<div class="chart-row benchmark-observation" data-profile="native" data-case="notebox" data-phase="baseline" data-accepted="true" data-run="79.563532375" data-total="80.539">
+<div class="chart-label">
+<strong>Native Codex in Buro</strong>
+<span class="outcome-pass">Code and checks passed</span>
+</div>
+<div class="bar-track" aria-hidden="true">
+<span class="bar-fill native " style="width:40.270%">
+</span>
+</div>
+<span class="time-value">80.5s</span>
+</div>
+</div>
+<div class="chart-group">
+<h3>Catalog API + UI</h3>
+<div class="chart-row benchmark-observation" data-profile="flash" data-case="pocketshop" data-phase="baseline" data-accepted="true" data-run="84.433851417" data-total="87.099">
+<div class="chart-label">
+<strong>DeepSeek Flash</strong>
+<span class="outcome-pass">Code and checks passed</span>
+</div>
+<div class="bar-track" aria-hidden="true">
+<span class="bar-fill flash " style="width:43.550%">
+</span>
+</div>
+<span class="time-value">87.1s</span>
+</div>
+<div class="chart-row benchmark-observation" data-profile="native" data-case="pocketshop" data-phase="baseline" data-accepted="false" data-run="18.100279833" data-total="24.708">
+<div class="chart-label">
+<strong>Native Codex in Buro</strong>
+<span class="outcome-incomplete">No changes made</span>
+</div>
+<div class="bar-track" aria-hidden="true">
+<span class="bar-fill native bar-incomplete" style="width:12.354%">
+</span>
+</div>
+<span class="time-value">24.7s</span>
+</div>
+<div class="chart-row benchmark-observation" data-profile="native" data-case="pocketshop" data-phase="followup" data-accepted="true" data-run="189.521729708" data-total="192.244">
+<div class="chart-label">
+<strong>Native Codex in Buro · separate followup</strong>
+<span class="outcome-pass">Code and checks passed</span>
+</div>
+<div class="bar-track" aria-hidden="true">
+<span class="bar-fill native " style="width:96.122%">
+</span>
+</div>
+<span class="time-value">192.2s</span>
+</div>
+</div>
+</div>
+<p data-empty-results hidden>No runs match these filters.</p>
+<p class="explorer-status" role="status" data-filter-status>7 recorded runs · 6 passed the code and check requirements.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Detailed recorded results">
+<table class="results-table">
+<thead>
+<tr>
+<th scope="col">Task / profile</th>
+<th scope="col">Code and checks</th>
+<th scope="col" data-time-heading>Including host checks</th>
+<th scope="col">Tests</th>
+<th scope="col">Final report</th>
+<th scope="col">Off-peak estimate (USD)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="benchmark-observation" data-profile="flash" data-case="issueboard" data-phase="baseline" data-accepted="true" data-run="26.441412041" data-total="27.11">
+<th scope="row">Issue search<span class="table-tag">DeepSeek Flash · baseline</span>
+</th>
+<td>
+<span class="outcome-pass">Code and checks passed</span>
+</td>
+<td class="time-value">27.1s</td>
+<td>13 new / 15 total</td>
+<td>Matches recorded actions</td>
+<td>$0.00320</td>
+</tr>
+<tr class="benchmark-observation" data-profile="native" data-case="issueboard" data-phase="baseline" data-accepted="true" data-run="68.908530875" data-total="69.612">
+<th scope="row">Issue search<span class="table-tag">Native Codex in Buro · baseline</span>
+</th>
+<td>
+<span class="outcome-pass">Code and checks passed</span>
+</td>
+<td class="time-value">69.6s</td>
+<td>8 new / 10 total</td>
+<td>Matches recorded actions</td>
+<td>Unknown</td>
+</tr>
+<tr class="benchmark-observation" data-profile="flash" data-case="notebox" data-phase="baseline" data-accepted="true" data-run="39.419653790999995" data-total="40.327">
+<th scope="row">CSV export<span class="table-tag">DeepSeek Flash · baseline</span>
+</th>
+<td>
+<span class="outcome-pass">Code and checks passed</span>
+</td>
+<td class="time-value">40.3s</td>
+<td>21 new / 23 total</td>
+<td>Minor shorthand error</td>
+<td>$0.00506</td>
+</tr>
+<tr class="benchmark-observation" data-profile="native" data-case="notebox" data-phase="baseline" data-accepted="true" data-run="79.563532375" data-total="80.539">
+<th scope="row">CSV export<span class="table-tag">Native Codex in Buro · baseline</span>
+</th>
+<td>
+<span class="outcome-pass">Code and checks passed</span>
+</td>
+<td class="time-value">80.5s</td>
+<td>8 new / 10 total</td>
+<td>Matches recorded actions</td>
+<td>Unknown</td>
+</tr>
+<tr class="benchmark-observation" data-profile="flash" data-case="pocketshop" data-phase="baseline" data-accepted="true" data-run="84.433851417" data-total="87.099">
+<th scope="row">Catalog API + UI<span class="table-tag">DeepSeek Flash · baseline</span>
+</th>
+<td>
+<span class="outcome-pass">Code and checks passed</span>
+</td>
+<td class="time-value">87.1s</td>
+<td>13 new / 14 total</td>
+<td>Matches recorded actions</td>
+<td>$0.01052</td>
+</tr>
+<tr class="benchmark-observation" data-profile="native" data-case="pocketshop" data-phase="baseline" data-accepted="false" data-run="18.100279833" data-total="24.708">
+<th scope="row">Catalog API + UI<span class="table-tag">Native Codex in Buro · baseline</span>
+</th>
+<td>
+<span class="outcome-incomplete">No changes made</span>
+</td>
+<td class="time-value">24.7s</td>
+<td>0 new / 1 total</td>
+<td>Access claim without a tool attempt</td>
+<td>Unknown</td>
+</tr>
+<tr class="benchmark-observation" data-profile="native" data-case="pocketshop" data-phase="followup" data-accepted="true" data-run="189.521729708" data-total="192.244">
+<th scope="row">Catalog API + UI<span class="table-tag">Native Codex in Buro · separate followup</span>
+</th>
+<td>
+<span class="outcome-pass">Code and checks passed</span>
+</td>
+<td class="time-value">192.2s</td>
+<td>8 new / 9 total</td>
+<td>Matches recorded actions</td>
+<td>Unknown</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-explanation">Times are seconds for individual trials, not general model speeds. Native cost is unknown. Test counts alone do not measure coverage. Native host turns can contain several internal generations.</p>
+<div class="data-links">
+<a href="/data/task-results.csv" download>Download all results (CSV)</a>
+<a href="/data/product-validation.json">View evidence JSON</a>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/assets/research/product-validation-2026-11-30.json">Source report ↗</a>
+</div>
+</div>
+<!-- benchmark-data:end -->
+</section>
+<section id="projects">
+<h2>The three projects</h2>
+<div class="project-stories">
+<article>
+<span class="mono">ISSUEBOARD / BUG FIX</span>
+<h3>Combine search, status and pagination.</h3>
+<p>Trim and match the query case-insensitively, combine it with status, count matches before pagination, and preserve order and inputs. A zero limit returns no items with the correct total.</p>
+<p>
+<strong>Acceptance:</strong> twelve behavior cases, regression sensitivity, existing/new tests and syntax checks.</p>
+<code>npm test · npm run check</code>
+</article>
+<article>
+<span class="mono">NOTEBOX / CLI FEATURE</span>
+<h3>Add CSV without changing JSON output.</h3>
+<p>Add CSV with standard quoting, multiline and Unicode handling, and formula-prefix neutralization. Preserve the existing JSON output and default CLI behavior.</p>
+<p>
+<strong>Acceptance:</strong> eight CSV/JSON/CLI properties, unittest regressions and syntax checks.</p>
+<code>python3 -B -m unittest discover -s tests -v</code>
+</article>
+<article>
+<span class="mono">POCKETSHOP / API + UI</span>
+<h3>Add catalog filters and handle late responses.</h3>
+<p>Add title/category search and stock filtering across API and browser controls. Render titles as text and prevent a delayed response from replacing newer results.</p>
+<p>
+<strong>Acceptance:</strong> eight catalog cases, four API cases and nine browser assertions, plus tests and syntax.</p>
+<code>npm test · npm run check</code>
+</article>
+</div>
+<p>New tests must pass on the returned code and fail when the original implementation is restored. After that check, the harness puts the model’s code back unchanged. The projects’ existing tests already pass before the task, so they cannot establish that the bug was fixed.</p>
+</section>
+<section id="costs">
+<h2>Cost and cache</h2>
+<!-- cost-data:start -->
+<div class="metric-grid">
+<div>
+<span>Flash batch · applicable off-peak estimate</span>
+<strong>$0.01878</strong>
+<small>3 tasks passed code and check requirements</small>
+</div>
+<div>
+<span>Conservative peak-rate estimate</span>
+<strong>$0.03756</strong>
+<small>Includes all 29 HTTP requests</small>
+</div>
+<div>
+<span>Native cost</span>
+<strong>Unknown</strong>
+<small>Subscription usage is not an API invoice</small>
+</div>
+</div>
+<div class="table-scroll">
+<table class="guide-table">
+<tbody>
+<tr>
+<th scope="row">Reported Flash input</th>
+<td>304,314 tokens</td>
+</tr>
+<tr>
+<th scope="row">Reported cached input</th>
+<td>277,376 tokens</td>
+</tr>
+<tr>
+<th scope="row">Reported output</th>
+<td>23,178 tokens</td>
+</tr>
+<tr>
+<th scope="row">Unknown usage attempts</th>
+<td>0</td>
+</tr>
+<tr>
+<th scope="row">Sum of run times</th>
+<td>150.3s</td>
+</tr>
+<tr>
+<th scope="row">Setup + runs + automatic acceptance</th>
+<td>154.5s</td>
+</tr>
+<tr>
+<th scope="row">Derived off-peak cost per accepted task</th>
+<td>$0.00626</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="source-caption">Rates checked 2026-11-30. <a href="https://api-docs.deepseek.com/quick_start/pricing">Provider rate card ↗</a>. These figures are generated from the pinned evidence, without live inference or billing access.</p>
+<!-- cost-data:end -->
+<p>The ledger keeps conservative peak prices. All recorded Flash requests occurred outside the published peak windows, so a separate off-peak estimate can be derived. Historical attempt snapshots are preserved. Neither estimate is an observed provider invoice.</p>
+<p>Native cost remains unknown. One native host turn may contain multiple internal generations; its aggregate input usage and host-attempt count are not directly comparable to HTTP prompt attempts.</p>
+<p>About 91% of reported Flash input was cached, while output accounts for about 74% of its off-peak estimate. Those proportions describe this batch; other tasks and prices may differ.</p>
+</section>
+<section id="recovery">
+<h2>Why the native storefront run was repeated</h2>
+<p>The original native storefront trial ended in 18.1 seconds with a permission-blocker answer, no changes and no host-tool call. The same boundary had already allowed host-tool execution on the other two tasks.</p>
+<div class="recovery-strip">
+<div>
+<span>Original</span>
+<strong>No changes made</strong>
+<p>Refusal before host-tool use.</p>
+</div>
+<span aria-hidden="true">→</span>
+<div>
+<span>Separate followup</span>
+<strong>Code and checks passed</strong>
+<p>189.5s run after access clarification.</p>
+</div>
+</div>
+<p>The adapter explanation was clarified: native built-in permissions and Buro dynamic-tool execution have separate scopes. Task, model and actual permissions were unchanged. The followup passed source, test, API and browser acceptance. A single successful retry does not show how reliably the change will work on other tasks.</p>
+<p>The code was checked as returned by the models. One change was made to the runtime’s access explanation. Time spent diagnosing the failure was not measured separately from other development work.</p>
+</section>
+<section id="method">
+<h2>Method and reproduction</h2>
+<p>Our browser check runs the returned HTML and JavaScript against a mock of the documented API. We check the returned API separately, so this does not test the browser and server together. Both successful storefront agents reported that their own UI checks used stubs.</p>
+<p>Flash’s CSV source and tests passed. Its final answer contains a minor inaccurate shorthand expression, recorded separately under strict code-example fidelity. More tests do not automatically establish stronger coverage.</p>
+<p>Run timing ends when Buro returns. The default chart also includes isolated setup and automatic host checks, derived from saved timestamps. Time spent reviewing final answers was not measured. Normal development activity overlapped parts of the study.</p>
+<div class="code-block">
+<div class="code-bar">
+<span>Prepare without inference</span>
+<button type="button" class="copy-code" data-copy-target="prepare-study" aria-label="Copy Prepare without inference">Copy</button>
+</div><pre><code id="prepare-study" class="language-shell">npx playwright install chromium
+node tooling/research/product-validation.mjs prepare --output=artifacts/product-check
+node tooling/research/product-validation.mjs summary --output=artifacts/product-check</code></pre><span class="copy-status" role="status">
+</span>
+</div>
+<p>Preparation needs the Buro repository, normal npm dependencies, installed Chromium and permission to use the OS command sandbox. It runs local red/green controls and makes no inference requests. A separate <code>run</code> command calls the chosen provider and requires explicit model/rate inputs.</p>
+<p>The measured version-1 fixtures are pinned at <a href="https://github.com/buro-hq/buro/blob/d3e0ee9/scripts/fixtures/product-tasks.json">d3e0ee9</a>. Current version 2 removes an unused invalid start script from the library-only issue fixture; acceptance contracts are unchanged. The trials used separate sample-project copies.</p>
+<p>A fresh install and launcher/UI/CLI connection were checked separately. We inspected an accepted result and applied it through the UI to a sample project. The first-run corrections and timing boundaries are documented in the full report.</p>
+</section>
+<div class="source-list">
+<h3>Evidence and earlier studies</h3>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/PRODUCT-VALIDATION-2026-11-30.md">Full product validation protocol<span aria-hidden="true">↗</span>
+</a>
+<a href="/data/product-validation.json">Structured evidence JSON<span aria-hidden="true">↗</span>
+</a>
+<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/EVALUATION.md">Earlier live model evaluations<span aria-hidden="true">↗</span>
+</a>
+</div>
+<!-- content:end -->
+</article>
+</div>
+<section class="related-pages wrap" aria-labelledby="next-reading">
+<h2 id="next-reading">Related guides</h2>
+<div>
+<a href="/models/">
+<span>Models</span>
+<p>Set up Ollama, DeepSeek, compatible APIs or native Codex in Buro. Learn how context settings, recorded usage and optional budgets work.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="/architecture/">
+<span>Architecture</span>
+<p>How Buro connects models, sessions and tools to isolated Git worktrees. Read about history, recovery, access and module boundaries.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="/getting-started/">
+<span>Getting started</span>
+<p>Install Buro on macOS or Linux, connect a Git project and model, then inspect and apply your first patch.</p>
+<span class="related-arrow" aria-hidden="true">↗</span>
+</a>
+</div>
+</section>
+</main>
+<footer class="footer wrap">
+<div>
+<a href="/" class="brand" aria-label="Buro home">
+<img src="/assets/logo.svg" alt="Buro" width="105" height="44">
+</a>
+<p>A local workspace for coding agents.</p>
+</div>
+<div class="footer-links">
+<a href="/getting-started/">Getting started</a>
+<a href="/models/">Models</a>
+<a href="/benchmarks/">Benchmarks</a>
+<a href="/architecture/">Architecture</a>
+<a href="https://github.com/buro-hq/buro">Source</a>
+</div>
+<span class="small">© 2026 Buro · MIT</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+case,profile,variant,source_accepted,checks_accepted,report_accepted,strict_code_example_fidelity,run_seconds,setup_run_automatic_checks_seconds,peak_upper_estimate_usd,derived_off_peak_usd,as_of
+issueboard,flash,baseline,True,True,True,True,26.441412041,27.11,0.00639978,0.00319989,2026-11-30
+issueboard,native,baseline,True,True,True,True,68.908530875,69.612,,,2026-11-30
+notebox,flash,baseline,True,True,True,False,39.419653790999995,40.327,0.010119132,0.005059566,2026-11-30
+notebox,native,baseline,True,True,True,True,79.563532375,80.539,,,2026-11-30
+pocketshop,flash,baseline,True,True,True,True,84.433851417,87.099,0.021040344,0.010520172,2026-11-30
+pocketshop,native,baseline,False,False,False,False,18.100279833,24.708,,,2026-11-30
+pocketshop,native,native access clarification,True,True,True,True,189.521729708,192.244,,,2026-11-30
