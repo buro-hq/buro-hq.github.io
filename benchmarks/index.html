@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3e60b4">
 <title>Buro coding task benchmarks | Results, checks and costs</title>
-<meta name="description" content="Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.">
+<meta name="description" content="Coding tasks recorded in Buro: a real Electron feature, Flash and native Codex trials, independent checks, failures and dated cost estimates.">
 <link rel="canonical" href="https://burohq.dev/benchmarks/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://burohq.dev/benchmarks/">
 <meta property="og:title" content="Buro coding task benchmarks | Results, checks and costs">
-<meta property="og:description" content="Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.">
+<meta property="og:description" content="Coding tasks recorded in Buro: a real Electron feature, Flash and native Codex trials, independent checks, failures and dated cost estimates.">
 <meta property="og:image" content="https://burohq.dev/assets/social.png">
 <meta property="og:image:alt" content="Buro: a workspace for coding agents">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/docs.css"><script src="/script.js" defer></script><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://burohq.dev/benchmarks/#webpage", "url": "https://burohq.dev/benchmarks/", "name": "Buro coding task benchmarks | Results, checks and costs", "description": "Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.", "inLanguage": "en", "dateModified": "2026-11-30", "isPartOf": {"@id": "https://burohq.dev/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Buro", "item": "https://burohq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Benchmarks", "item": "https://burohq.dev/benchmarks/"}]}]</script></head>
+<link rel="stylesheet" href="/docs.css"><script src="/script.js" defer></script><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://burohq.dev/benchmarks/#webpage", "url": "https://burohq.dev/benchmarks/", "name": "Buro coding task benchmarks | Results, checks and costs", "description": "Coding tasks recorded in Buro: a real Electron feature, Flash and native Codex trials, independent checks, failures and dated cost estimates.", "inLanguage": "en", "dateModified": "2026-11-30", "isPartOf": {"@id": "https://burohq.dev/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Buro", "item": "https://burohq.dev/"}, {"@type": "ListItem", "position": 2, "name": "Benchmarks", "item": "https://burohq.dev/benchmarks/"}]}]</script></head>
 <body class="article-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="header wrap">
@@ -53,13 +53,14 @@
 <div class="doc-meta">
 <span>REVIEWED</span>
 <time datetime="2026-11-30">30 November 2026</time>
-<a href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/PRODUCT-VALIDATION-2026-11-30.md">Source at 5c0d154 ↗</a>
+<a href="https://github.com/buro-hq/buro/blob/719a6273c3792b902214d19dfc4b8b7e532eda93/docs/PRODUCT-VALIDATION-2026-11-30.md">Source at 719a627 ↗</a>
 </div>
 </header>
 <div class="doc-layout wrap">
 <aside class="doc-sidebar">
 <nav aria-label="On this page">
 <span class="mono">ON THIS PAGE</span>
+<a href="#real-project">Real project: subtitle export</a>
 <a href="#scope">What was measured</a>
 <a href="#results">Compare the recorded runs</a>
 <a href="#projects">The three projects</a>
@@ -67,13 +68,14 @@
 <a href="#recovery">Failed run and followup</a>
 <a href="#method">Method and reproduction</a>
 </nav>
-<a class="sidebar-source" href="https://github.com/buro-hq/buro/blob/5c0d1545de2158d3477346204cc0a7b60a75484a/docs/PRODUCT-VALIDATION-2026-11-30.md">Read the source <span aria-hidden="true">↗</span>
+<a class="sidebar-source" href="https://github.com/buro-hq/buro/blob/719a6273c3792b902214d19dfc4b8b7e532eda93/docs/PRODUCT-VALIDATION-2026-11-30.md">Read the source <span aria-hidden="true">↗</span>
 </a>
 </aside>
 <article class="doc-content" aria-label="Benchmarks guide">
 <details class="mobile-toc">
 <summary>On this page</summary>
 <nav aria-label="Article sections">
+<a href="#real-project">Real project: subtitle export</a>
 <a href="#scope">What was measured</a>
 <a href="#results">Compare the recorded runs</a>
 <a href="#projects">The three projects</a>
@@ -83,6 +85,38 @@
 </nav>
 </details>
 <!-- content:start -->
+<section id="real-project">
+<h2>Real project: subtitle export</h2>
+<p>Flash added single-session SRT export to a copy of <a href="https://github.com/redzumi/gimme-transcript">Gimme Transcript</a>, an existing Electron application. The work covered a formatter, UI menu, shared IPC types, a native save-dialog handler, tests and documentation.</p>
+<!-- pilot-metrics:start -->
+<div class="pilot-metrics">
+<div>
+<strong>118.9s</strong>
+<span>Implementation run</span>
+</div>
+<div>
+<strong>7 files</strong>
+<span>Code, tests and docs</span>
+</div>
+<div>
+<strong>107 tests</strong>
+<span>9 added by the agent</span>
+</div>
+<div>
+<strong>$0.0294</strong>
+<span>Research + implementation estimate</span>
+</div>
+</div>
+<!-- pilot-metrics:end -->
+<p>The host independently checked twelve formatter cases, 107 tests, lint, types and build. Electron checks exercised the actual UI, IPC and file writing; save-dialog responses and media-permission checks were stubbed. New tests rejected a deliberately broken formatter.</p>
+<p>Research took 37.2 seconds and seven requests; implementation took 118.9 seconds and 26 requests. These run times exclude setup, independent checks and human review. The full project check retained its baseline formatting failures. Research notes needed one correction, and the final answer retained one unverified setup attribution.</p>
+<p>No returned implementation was manually repaired. The accepted patch was applied through Buro to the disposable copy. The original project was unchanged. This is a separate, detailed real-project task, outside the paired synthetic trials below.</p>
+<div class="data-links">
+<a href="https://github.com/buro-hq/buro/blob/719a6273c3792b902214d19dfc4b8b7e532eda93/docs/REAL-PROJECT-PILOT-2026-11-30.md">Full pilot report ↗</a>
+<a href="/data/real-project-pilot.json">Pilot evidence JSON</a>
+<a href="/#interface">Interface screenshots</a>
+</div>
+</section>
 <section id="scope">
 <h2>What was measured</h2>
 <p>We ran three sample projects with DeepSeek Flash and native Codex <strong>inside Buro</strong>, once per connection and task. We then repeated the failed native storefront task after changing the adapter’s access explanation. Both attempts are shown below.</p>

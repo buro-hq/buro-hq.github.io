@@ -24,6 +24,21 @@ EVIDENCE = json.loads(EVIDENCE_BYTES)
 CASE_LABEL = {'issueboard': 'Issue search', 'notebox': 'CSV export', 'pocketshop': 'Catalog API + UI'}
 PROFILE_LABEL = {'flash': 'DeepSeek Flash', 'native': 'Native Codex in Buro'}
 
+
+PILOT_BYTES = (ROOT / 'data/real-project-pilot.json').read_bytes()
+PILOT_PROVENANCE = json.loads((ROOT / 'data/real-project-provenance.json').read_text())
+if hashlib.sha256(PILOT_BYTES).hexdigest() != PILOT_PROVENANCE['sha256']:
+    raise SystemExit('Real-project evidence hash mismatch.')
+PILOT = json.loads(PILOT_BYTES)
+PILOT_REPORT = PILOT_PROVENANCE['repository'] + '/blob/' + PILOT_PROVENANCE['revision'] + '/docs/REAL-PROJECT-PILOT-2026-11-30.md'
+
+def pilot_metrics():
+    implementation = PILOT['phases']['implementation']
+    return f'''<div class="pilot-metrics"><div><strong>{implementation['runSeconds']:.1f}s</strong><span>Implementation run</span></div><div><strong>{len(PILOT['acceptance']['changedFiles'])} files</strong><span>Code, tests and docs</span></div><div><strong>{PILOT['acceptance']['unitTests']['candidate']} tests</strong><span>{PILOT['acceptance']['unitTests']['new']} added by the agent</span></div><div><strong>${PILOT['totals']['offPeakEstimateUsd']:.4f}</strong><span>Research + implementation estimate</span></div></div>'''
+
+def pilot_content():
+    return f'''<section class="section wrap real-pilot" id="real-project"><div class="section-heading"><p class="eyebrow">REAL PROJECT · 30 NOV 2026</p><h2>SRT export<br><span class="serif">in an Electron app.</span></h2><p>DeepSeek Flash added subtitle export to a copy of <a href="{PILOT['project']['repository']}">Gimme Transcript</a>: a formatter, an export menu item, typed IPC, save-dialog filters, tests and documentation.</p></div>{pilot_metrics()}<div class="pilot-outcome"><div><span class="pilot-pass">Code and checks passed</span><h3>Single-session subtitle export.</h3><p>We started with read-only project research, reviewed the notes and saved them as context. Flash then changed seven files in an isolated worktree. We checked the result and applied it to the project copy through Buro.</p><ul><li>Twelve independent formatter cases passed.</li><li>Electron checks covered SRT output, cancellation and existing MD/TXT exports.</li><li>No manual corrections to the returned implementation.</li></ul><p class="pilot-caveat">The original project was unchanged. The native save-dialog response and media-permission checks were stubbed; the UI, IPC and file writing ran for real.</p><a class="text-link" href="{PILOT_REPORT}">Read the task, checks and report caveats ↗</a></div><figure><a href="/assets/screenshots/subtitle-export.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot of SRT export in Gimme Transcript"><img src="/assets/screenshots/subtitle-export-detail.png" alt="Gimme Transcript's real Export menu with Markdown, plain text and the new SubRip option" width="1100" height="280" loading="lazy" decoding="async"></a><figcaption>Detail of the real Export menu. A seeded transcript was used; open the image for the full screen.</figcaption></figure></div><p class="pilot-timing">Implementation: {PILOT['phases']['implementation']['physicalRequests']} requests. Research: {PILOT['phases']['research']['runSeconds']:.1f}s and {PILOT['phases']['research']['physicalRequests']} requests. Run times exclude setup, host checks and human review. Combined estimates: ${PILOT['totals']['offPeakEstimateUsd']:.4f} off-peak / ${PILOT['totals']['peakEstimateUsd']:.4f} peak at rates checked 30 November 2026, not a provider invoice. One detailed task does not establish general reliability.</p></section>'''
+
 def url(page):
     return ORIGIN + '/' + (page['slug'] + '/' if page['slug'] else '')
 
@@ -107,7 +122,10 @@ for page in PAGES:
         content = re.search(r'<main id="main">(.*?)</main>', text, re.S).group(1).strip()
     else:
         raise SystemExit('Content markers missing: ' + str(file))
+    if not page['slug']:
+        content = re.sub(r'<!-- pilot-data:start -->.*?<!-- pilot-data:end -->', '<!-- pilot-data:start -->' + pilot_content() + '<!-- pilot-data:end -->', content, flags=re.S)
     if page['slug'] == 'benchmarks':
+        content = re.sub(r'<!-- pilot-metrics:start -->.*?<!-- pilot-metrics:end -->', '<!-- pilot-metrics:start -->' + pilot_metrics() + '<!-- pilot-metrics:end -->', content, flags=re.S)
         content = re.sub(r'<!-- benchmark-data:start -->.*?<!-- benchmark-data:end -->', '<!-- benchmark-data:start -->' + RESULTS + '<!-- benchmark-data:end -->', content, flags=re.S)
         content = re.sub(r'<!-- cost-data:start -->.*?<!-- cost-data:end -->', '<!-- cost-data:start -->' + COSTS + '<!-- cost-data:end -->', content, flags=re.S)
     if not page['slug']:

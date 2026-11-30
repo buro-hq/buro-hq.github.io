@@ -1,6 +1,6 @@
 {
   "origin": "https://burohq.dev",
-  "sourceRevision": "5c0d1545de2158d3477346204cc0a7b60a75484a",
+  "sourceRevision": "719a6273c3792b902214d19dfc4b8b7e532eda93",
   "pages": [
     {
       "slug": "",
@@ -54,13 +54,14 @@
       "slug": "benchmarks",
       "label": "Benchmarks",
       "title": "Buro coding task benchmarks | Results, checks and costs",
-      "description": "Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.",
+      "description": "Coding tasks recorded in Buro: a real Electron feature, Flash and native Codex trials, independent checks, failures and dated cost estimates.",
       "eyebrow": "RECORDED ON 30 NOVEMBER 2026",
       "heading": "Task results<br><em>and costs.</em>",
       "lede": "These records show what the agents changed, which checks passed and what the runs cost. Source code, tests and final answers are assessed separately.",
       "updated": "2026-11-30",
       "source": "docs/PRODUCT-VALIDATION-2026-11-30.md",
       "toc": [
+        ["real-project", "Real project: subtitle export"],
         ["scope", "What was measured"],
         ["results", "Compare the recorded runs"],
         ["projects", "The three projects"],

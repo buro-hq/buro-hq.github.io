@@ -302,7 +302,93 @@
           </div>
         </div>
       </section>
-      <section class="cases-section" id="cases">
+      <!-- pilot-data:start -->
+<section class="section wrap real-pilot" id="real-project">
+<div class="section-heading">
+<p class="eyebrow">REAL PROJECT · 30 NOV 2026</p>
+<h2>SRT export<br>
+<span class="serif">in an Electron app.</span>
+</h2>
+<p>DeepSeek Flash added subtitle export to a copy of <a href="https://github.com/redzumi/gimme-transcript">Gimme Transcript</a>: a formatter, an export menu item, typed IPC, save-dialog filters, tests and documentation.</p>
+</div>
+<div class="pilot-metrics">
+<div>
+<strong>118.9s</strong>
+<span>Implementation run</span>
+</div>
+<div>
+<strong>7 files</strong>
+<span>Code, tests and docs</span>
+</div>
+<div>
+<strong>107 tests</strong>
+<span>9 added by the agent</span>
+</div>
+<div>
+<strong>$0.0294</strong>
+<span>Research + implementation estimate</span>
+</div>
+</div>
+<div class="pilot-outcome">
+<div>
+<span class="pilot-pass">Code and checks passed</span>
+<h3>Single-session subtitle export.</h3>
+<p>We started with read-only project research, reviewed the notes and saved them as context. Flash then changed seven files in an isolated worktree. We checked the result and applied it to the project copy through Buro.</p>
+<ul>
+<li>Twelve independent formatter cases passed.</li>
+<li>Electron checks covered SRT output, cancellation and existing MD/TXT exports.</li>
+<li>No manual corrections to the returned implementation.</li>
+</ul>
+<p class="pilot-caveat">The original project was unchanged. The native save-dialog response and media-permission checks were stubbed; the UI, IPC and file writing ran for real.</p>
+<a class="text-link" href="https://github.com/buro-hq/buro/blob/719a6273c3792b902214d19dfc4b8b7e532eda93/docs/REAL-PROJECT-PILOT-2026-11-30.md">Read the task, checks and report caveats ↗</a>
+</div>
+<figure>
+<a href="/assets/screenshots/subtitle-export.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot of SRT export in Gimme Transcript">
+<img src="/assets/screenshots/subtitle-export-detail.png" alt="Gimme Transcript's real Export menu with Markdown, plain text and the new SubRip option" width="1100" height="280" loading="lazy" decoding="async">
+</a>
+<figcaption>Detail of the real Export menu. A seeded transcript was used; open the image for the full screen.</figcaption>
+</figure>
+</div>
+<p class="pilot-timing">Implementation: 26 requests. Research: 37.2s and 7 requests. Run times exclude setup, host checks and human review. Combined estimates: $0.0294 off-peak / $0.0588 peak at rates checked 30 November 2026, not a provider invoice. One detailed task does not establish general reliability.</p>
+</section>
+<!-- pilot-data:end -->
+<section class="section wrap interface-gallery" id="interface" aria-labelledby="interface-title">
+<div class="section-heading">
+<p class="eyebrow">SCREENSHOTS FROM THE RECORDED PILOT</p>
+<h2 id="interface-title">The Buro<br>
+<span class="serif">interface.</span>
+</h2>
+<p>Actual screens from the subtitle-export run, with Markdown answers. Open an image to see it at full size.</p>
+</div>
+<div class="interface-grid">
+<figure class="interface-shot">
+<a href="/assets/screenshots/run-result.jpg" data-interface-link target="_blank" rel="noopener" aria-label="Open full-size task result screenshot">
+<span class="shot-title">Task result<span aria-hidden="true">↗</span>
+</span>
+<img src="/assets/screenshots/run-result.jpg" alt="Buro showing a completed subtitle-export task with a Markdown answer and recorded token usage" width="1440" height="1000" loading="lazy" decoding="async">
+</a>
+<figcaption>Read the answer, changed paths, reported usage and remaining gaps.</figcaption>
+</figure>
+<figure class="interface-shot">
+<a href="/assets/screenshots/run-diff.jpg" data-interface-link target="_blank" rel="noopener" aria-label="Open full-size patch review screenshot">
+<span class="shot-title">Patch review<span aria-hidden="true">↗</span>
+</span>
+<img src="/assets/screenshots/run-diff.jpg" alt="Buro Changes tab showing seven changed files and the returned patch" width="1440" height="1000" loading="lazy" decoding="async">
+</a>
+<figcaption>Inspect the files and diff before applying changes.</figcaption>
+</figure>
+<figure class="interface-shot">
+<a href="/assets/screenshots/run-checks.jpg" data-interface-link target="_blank" rel="noopener" aria-label="Open full-size recorded commands screenshot">
+<span class="shot-title">Recorded commands<span aria-hidden="true">↗</span>
+</span>
+<img src="/assets/screenshots/run-checks.jpg" alt="Buro showing saved npm test, typecheck and build command outcomes" width="1440" height="1000" loading="lazy" decoding="async">
+</a>
+<figcaption>See commands and exit codes from the agent’s run. Independent host checks are listed in the report.</figcaption>
+</figure>
+</div>
+<p class="gallery-note">Captured from the saved run after the Markdown display update. The UI shows configured peak-rate estimates; the case above also gives the applicable off-peak estimate.</p>
+</section>
+<section class="cases-section" id="cases">
         <div class="wrap section">
           <div class="section-heading case-heading">
             <p class="eyebrow">Recorded fixes · 30 Nov 2026</p>
@@ -741,7 +827,7 @@ npm start</code></pre>
 </a>
 <a href="/benchmarks/">
 <strong>Benchmarks</strong>
-<p>Recorded coding tasks in Buro: compare results from Flash and native Codex, inspect checks and failures, and see dated cost estimates.</p>
+<p>Coding tasks recorded in Buro: a real Electron feature, Flash and native Codex trials, independent checks, failures and dated cost estimates.</p>
 <span aria-hidden="true">↗</span>
 </a>
 <a href="/architecture/">

@@ -28,7 +28,7 @@ Keep review dates tied to meaningful content changes. Titles, descriptions, cano
 
 The benchmark chart, detailed table, cost block and `data/task-results.csv` are generated from that evidence. Filters run in the browser and do not start new trials. The CSV always includes all recorded results.
 
-Seven observations are shown: three Flash runs, three original native Codex runs and one separate native followup. The original native refusal remains visible. Code acceptance, check results and final-answer accuracy are assessed separately. Native cost is unknown; CSV price fields remain blank. Flash costs are dated estimates, not verified invoices.
+The paired synthetic suite shows seven observations: three Flash runs, three original native Codex runs and one separate native followup. The original native refusal remains visible. Code acceptance, check results and final-answer accuracy are assessed separately. Native cost is unknown; CSV price fields remain blank. Flash costs are dated estimates, not verified invoices.
 
 The browser checks use a mocked documented API; the returned API is tested separately. These are small trials inside Buro, with different model and adapter profiles. They do not rank competitors or establish general model reliability. Official competitor tutorials helped choose task categories; those tools were not run in this study.
 
@@ -52,3 +52,5 @@ Application source: https://github.com/buro-hq/buro
 Content reviewed 30 November 2026.
 
 [MIT](LICENSE) © 2026 Evgenii Bykovskikh.
+
+The homepage also shows a separate real-project SRT export pilot and three actual Buro screenshots. Its metrics come from `data/real-project-pilot.json`, verified against `data/real-project-provenance.json`. Keep it separate from the paired synthetic chart. The screenshot links open the original-size images without JavaScript. The target Electron screenshot uses seeded data and a stubbed native-dialog response; Buro screenshots show the actual saved run after the Markdown update.
