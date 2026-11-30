@@ -1,0 +1,24 @@
+{
+  "capturedAt": "2026-11-30T17:02:23.139289+00:00",
+  "applicationRevision": "3db1d984480fca5074284cfcf14079f3e5a4c2f8",
+  "sourceRunId": "2365f27a-4a52-45e6-9641-d4a85566d794",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "processing": "JPEG compression only; actual application UI with the unchanged saved SRT result.",
+  "files": [
+    {
+      "file": "assets/screenshots/run-result-91efda2b.jpg",
+      "sha256": "91efda2b7ac0b8ba50116558752d10a99915ef1ecb87e0fb9671a6400457e2d0"
+    },
+    {
+      "file": "assets/screenshots/run-diff-feb7146c.jpg",
+      "sha256": "feb7146cf5eb3ab0810dd3eb003881100e8a994f417f80fd6c66ca920ab309e2"
+    },
+    {
+      "file": "assets/screenshots/run-checks-3fe0ed86.jpg",
+      "sha256": "3fe0ed868fe3225f8b361586f1bc55c4eac131c837c8b52162d152f3f9dfe576"
+    }
+  ]
+}

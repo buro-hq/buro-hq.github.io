@@ -54,3 +54,5 @@ Content reviewed 30 November 2026.
 [MIT](LICENSE) © 2026 Evgenii Bykovskikh.
 
 The homepage also shows a separate real-project SRT export pilot and three actual Buro screenshots. Its metrics come from `data/real-project-pilot.json`, verified against `data/real-project-provenance.json`. Keep it separate from the paired synthetic chart. The screenshot links open the original-size images without JavaScript. The target Electron screenshot uses seeded data and a stubbed native-dialog response; Buro screenshots show the actual saved run after the Markdown update.
+
+Interface captures now show the compact run summary and Result/Changes/Checks tabs. Their fingerprinted image URLs and revision are recorded in `data/interface-captures.json`. A separate short-description pilot is linked from the homepage and Benchmarks; its evidence and provenance are stored separately from the paired synthetic results.

@@ -1785,3 +1785,19 @@ html:not(.js) .run-panel {
     transition: none;
   }
 }
+
+.pilot-followup {
+  margin-top: 25px;
+  padding: 20px 25px;
+  border-left: 3px solid var(--blue);
+  background: var(--pale);
+  font-size: 14px;
+}
+.pilot-followup strong {
+  font-weight: 500;
+}
+.pilot-followup p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
