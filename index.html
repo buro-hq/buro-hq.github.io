@@ -444,6 +444,19 @@
                     >
                   </td>
                 </tr>
+                <tr>
+                  <th scope="row">OpenHands</th>
+                  <td>A task-oriented agent platform with repository workflows.</td>
+                  <td>
+                    Its tutorials cover small feature additions, regression tests and bug fixes.
+                    Those scenarios helped shape this suite; OpenHands itself was not run here.
+                    <a
+                      href="https://docs.openhands.dev/openhands/usage/get-started/tutorials"
+                      aria-label="OpenHands tutorial examples"
+                      >Docs ↗</a
+                    >
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -452,39 +465,120 @@
             checked 30 November 2026.
           </p>
         </div>
-        <div class="model-comparison">
+        <div class="benchmark-block" id="benchmarks">
           <div class="model-intro">
-            <span class="mono">02 / MODEL CHOICES</span>
-            <h3>Same task.<br />Different outcomes.</h3>
+            <span class="mono">02 / REPRODUCIBLE TASKS · 30 NOV 2026</span>
+            <h3>Same tasks.<br />Visible outcomes.</h3>
             <p>
-              On the Python link-checker task, both models produced correct source behavior.
-              Delivery diverged in the tests and final answer.
+              Three original projects, run through Flash and native Codex inside Buro. One trial per
+              profile and task, with a separate native recovery check. Source, tests and
+              final-report accuracy are assessed separately.
+            </p>
+          </div>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Recorded task comparison"
+          >
+            <table class="benchmark-table">
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Flash</th>
+                  <th scope="col">Native Codex in Buro</th>
+                  <th scope="col">Independent evidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    Issue search<span class="table-tag">Issueboard / bug fix</span>
+                  </th>
+                  <td><strong>26.4s</strong><br />Source + checks passed</td>
+                  <td><strong>68.9s</strong><br />Source + checks passed</td>
+                  <td>12 behavior cases; regression tests detect the original bug.</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    CSV export<span class="table-tag">Notebox / CLI feature</span>
+                  </th>
+                  <td><strong>39.4s</strong><br />Source + checks passed*</td>
+                  <td><strong>79.6s</strong><br />Source + checks passed</td>
+                  <td>CSV quoting, Unicode, formula defense, preserved JSON and CLI behavior.</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Catalog search + stock<span class="table-tag">PocketShop / API + UI</span>
+                  </th>
+                  <td><strong>84.4s</strong><br />Source + checks passed</td>
+                  <td><strong>18.1s</strong><br />Refused before host-tool use; no changes</td>
+                  <td>Catalog/API cases and a browser check with a mocked documented API.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="benchmark-note">
+            Native followup: the catalog task passed in <strong>189.5s</strong> after clarifying
+            built-in versus host-tool access. Same task and acceptance, one adapter-instruction
+            change, unchanged permissions. The original refusal is retained. One followup does not
+            establish general reliability.
+          </p>
+          <p class="benchmark-note">
+            * Flash’s CSV code and tests are correct; its answer contains a minor inaccurate
+            shorthand expression. Both storefront agents disclosed that they had not run a real
+            browser. The host checked browser behavior against a mocked API and checked the
+            candidate API separately.
+          </p>
+          <div class="benchmark-cost">
+            <div>
+              <strong>~$0.019</strong><span>Flash batch estimate at applicable off-peak rates</span>
+            </div>
+            <p>
+              ~$0.038 using conservative peak rates. All three tasks included. Native subscription
+              cost is unknown. Dated estimates, no provider invoice observed.
             </p>
             <a
               class="text-link"
-              href="https://github.com/buro-hq/buro/blob/master/docs/EVALUATION.md"
-              >All evaluations <span aria-hidden="true">↗</span></a
+              href="https://github.com/buro-hq/buro/blob/master/docs/PRODUCT-VALIDATION-2026-11-30.md"
+              >Protocol &amp; full evidence <span aria-hidden="true">↗</span></a
             >
           </div>
-          <div class="model-results">
-            <div class="model-result">
-              <div>
-                <strong>DeepSeek Flash</strong><span class="label success">Accepted delivery</span>
-              </div>
-              <p>41.6s · 10 requests · 7 new tests passed</p>
-              <span>Source, regression tests and final report accepted.</span>
-            </div>
-            <div class="model-result">
-              <div><strong>MiMo</strong><span class="label caution">Incomplete delivery</span></div>
-              <p>180.1s · 13 requests · new tests failed</p>
-              <span>Correct source fix; stopped without a final answer.</span>
-            </div>
-            <p class="model-caveat">
-              Same task, source baseline and independent cases; output allowances differ: Flash
-              8192, MiMo 2048 tokens. One trial each. This is not a model-only A/B test or a general
-              speed ranking.
-            </p>
+          <div class="task-examples" aria-label="Example tasks">
+            <details>
+              <summary>Issueboard<span>Issue-tracker pattern</span></summary>
+              <p>
+                Fix combined query and status filters, then paginate only the matches. Preserve
+                order, handle a zero limit and add regression tests.
+              </p>
+              <code>npm test<br />npm run check</code>
+            </details>
+            <details>
+              <summary>Notebox<span>Notes-export pattern</span></summary>
+              <p>
+                Add CSV export with safe formula handling and correct quoting. Keep the existing
+                JSON format and CLI defaults unchanged.
+              </p>
+              <code>python3 -B -m unittest discover -s tests -v</code>
+            </details>
+            <details>
+              <summary>PocketShop<span>Storefront pattern</span></summary>
+              <p>
+                Add title/category search and a stock filter across API and UI. Keep the latest
+                request visible and render product names as text.
+              </p>
+              <code>npm test<br />npm run check</code>
+            </details>
           </div>
+          <p class="small table-note">
+            Original compact fixtures inspired by official competitor workflow examples and familiar
+            product patterns. Cursor, Claude Code and OpenHands were researched, not
+            performance-tested. Different model/adapter profiles and native internal turns prevent a
+            model-only ranking.
+            <a href="https://github.com/buro-hq/buro/blob/master/docs/EVALUATION.md"
+              >Earlier model evaluations ↗</a
+            >
+          </p>
         </div>
       </section>
       <section class="efficiency wrap">

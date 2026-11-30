@@ -18,3 +18,5 @@ Visual direction: the existing Buro Links/Cobalt identity, editorial typography,
 App source: https://github.com/buro-hq/buro
 
 [MIT](LICENSE) © 2026 Evgenii Bykovskikh.
+
+The reproducible-task section adds seven recorded observations: three Flash tasks, three original native tasks and one separate native followup. Results measure profiles inside Buro. Official competitor examples supply task categories, not competitor performance data. The original native refusal and the Flash CSV report-fidelity caveat remain visible. Task details expand without JavaScript; costs are dated estimates with an explicit unknown native cost.
